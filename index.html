@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Black hole visualizer</title>
+<meta name="claude:search" content="An interactive 3D black hole simulator that bends a real star map and thousands of galaxies around the horizon. Drag to orbit, pinch or scroll to zoom, pick one of four black holes, each with true-size company from asteroids to whole planetary systems, lay the solar system over it for scale, and switch on an accretion disk. Full-screen, dark, photographic look. Also known as a gravitational lensing or Schwarzschild black hole viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;650&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f1ec;--dim:#b3b0ab;--line:#ffffff24;--panel:#121214f0;--hot:#ff8f78}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#000;color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+#ov{pointer-events:none}
+canvas:active{cursor:grabbing}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;min-height:44px;border-radius:10px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#holes{position:fixed;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));display:grid;grid-template-columns:repeat(4,auto);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:3px}
+#holes button{padding:5px 2px;font-size:14px;font-weight:650;line-height:1.2;color:var(--dim)}
+#holes small{display:block;white-space:nowrap;font-size:13px;font-weight:400}
+#holes button:hover{color:var(--ink)}#holes [aria-pressed=true]{background:var(--ink);color:#111}
+@media(max-width:480px){#holes button{font-size:13px;letter-spacing:-.01em}#holes small{letter-spacing:-.02em}}
+@media(min-width:760px){#holes{right:auto;width:min(520px,calc(100vw - 390px))}}
+canvas{transition:opacity .22s}.swap canvas{opacity:0}
+#read{position:fixed;top:calc(74px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));pointer-events:none;text-shadow:0 0 6px #000,0 0 2px #000;max-width:min(330px,80vw)}
+#read h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#read p{margin:0;font-size:14px;color:#d5d2cc;font-variant-numeric:tabular-nums}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px}
+#dock button{min-width:60px;padding:7px 5px 5px;font-size:13px;display:grid;justify-items:center;gap:2px;color:var(--dim)}
+#dock button:hover,#dock [aria-expanded=true]{color:var(--ink)}
+#dock [aria-expanded=true]{background:#ffffff1a}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;
+ left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom));max-height:46%;overflow:hidden}
+.sheet[hidden]{display:none}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 0 16px}
+.sheet h2{font-size:18px;font-weight:650;margin:0}
+.sheet header button{width:44px;display:grid;place-items:center}
+.body{overflow-y:auto;padding:4px 16px 16px;overscroll-behavior:contain}
+.body h3{font-size:15px;font-weight:650;margin:18px 0 4px}
+.body p{margin:6px 0;color:var(--dim);font-size:15px}
+@media(min-width:760px){.sheet{left:auto;right:16px;width:350px;top:16px;bottom:16px;max-height:none}}
+label.s{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:15px;margin-top:8px}
+label.s output{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+label.s input{grid-column:1/-1}
+input[type=range]{appearance:none;width:100%;height:32px;margin:0;background:none;--f:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--f),#ffffff38 var(--f))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#ffffff38}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--ink);border:0}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:0}
+label.t{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;cursor:pointer}
+label.t input{appearance:none;width:46px;height:28px;border-radius:14px;background:#ffffff33;margin:0;position:relative;cursor:pointer;flex:none}
+label.t input::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--ink);top:3px;left:3px;transition:left .15s}
+label.t input:checked{background:var(--hot)}label.t input:checked::after{left:21px}
+label.c{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;margin-top:8px}
+select{min-height:44px;background:#232327;border:1px solid var(--line);border-radius:10px;padding:0 10px;max-width:62%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{border:1px solid var(--line);padding:0 14px;font-size:15px}
+.chips button:hover{background:#ffffff14}
+.chips [aria-pressed=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.go{width:100%;background:var(--hot);color:#1b0b07;font-weight:650;margin-top:12px}
+.go:disabled{background:#4a4746;color:#b8b4b0;cursor:default}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+#list i{width:12px;height:12px;border-radius:50%;flex:none}
+#list span{flex:1;font-size:15px;line-height:1.25}#list small{display:block;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+#list button{padding:0 8px;font-size:14px;border:1px solid var(--line)}
+#list [aria-pressed=true]{background:var(--ink);color:#111}
+#fate{color:var(--ink)!important}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(152px + env(safe-area-inset-top));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:86vw;text-align:center}
+#toast.on{opacity:1}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#000;text-align:center;padding:24px}
+#load b{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 26px 3px #ffffff59}
+#load p{margin:0;color:var(--dim);max-width:34ch}
+#show{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:48px;height:48px;display:grid;place-items:center;opacity:.55}
+body:not(.bare) #show{display:none}
+.bare #dock,.bare #holes,.bare #read,.bare .sheet{display:none}
+@media(min-width:760px){.side #dock{left:calc(50% - 183px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="cv" tabindex="0" aria-label="Black hole view. Drag to orbit, scroll or pinch to zoom. Arrow keys orbit, plus and minus zoom, space pauses."></canvas>
+<canvas id="ov" aria-hidden="true"></canvas>
+<nav id="holes" aria-label="Black hole"></nav>
+<div id="read"><h1>Black hole visualizer</h1><p id="r0"></p><p id="r1"></p><p id="r2"></p></div>
+<div id="toast" role="status"></div>
+
+<section class="sheet" id="sh-orbits" aria-label="Orbits" hidden><header><h2>Orbits</h2><button data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="body"><button class="go" id="rand" style="margin:4px 0 8px">Add a random orbiter</button><ul id="list"></ul>
+<h3>Choose your own</h3><div class="chips" id="kinds" role="group" aria-label="Object"></div>
+<label class="s" for="o-r">Starting distance<output id="v-r"></output><input type="range" id="o-r" min="3.5" max="40" step="0.1" value="8"></label>
+<label class="s" for="o-i">Orbit tilt<output id="v-i"></output><input type="range" id="o-i" min="0" max="180" step="1" value="12"></label>
+<p id="fate"></p><button class="go" id="add">Launch</button>
+<h3>Motion</h3>
+<label class="s" for="s-speed">Speed of time<output></output><input type="range" id="s-speed" min="-1" max="2" step="0.02"></label>
+<label class="t" for="s-names">Name labels<input type="checkbox" id="s-names"></label>
+<label class="t" for="s-paths">Orbit paths<input type="checkbox" id="s-paths"></label></div></section>
+
+<section class="sheet" id="sh-background" aria-label="Background" hidden><header><h2>Background</h2><button data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="body"><label class="s" for="s-star">Star brightness<output></output><input type="range" id="s-star" min="0" max="1.5" step="0.05"></label>
+<label class="s" for="s-milky">Milky Way<output></output><input type="range" id="s-milky" min="0" max="1.5" step="0.05"></label>
+<label class="s" for="s-gal">Galaxies<output></output><input type="range" id="s-gal" min="0" max="1.5" step="0.05"></label>
+<label class="s" for="s-neb">Nebula<output></output><input type="range" id="s-neb" min="0" max="1.5" step="0.05"></label>
+<label class="s" for="s-void">Empty space brightness<output></output><input type="range" id="s-void" min="0" max="3" step="0.1"></label>
+<label class="s" for="s-exp">Exposure<output></output><input type="range" id="s-exp" min="-3" max="3" step="0.1"></label>
+<h3>Display</h3>
+<label class="c" for="s-q">Quality<select id="s-q"><option value="auto">Automatic</option><option value="high">High</option><option value="low">Battery saver</option></select></label>
+<div class="chips"><button id="full">Full screen</button><button id="reset">Reset everything</button></div></div></section>
+
+<section class="sheet" id="sh-hole" aria-label="Hole" hidden><header><h2>Hole</h2><button data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="body"><p id="holed"></p>
+<label class="t" for="s-sol">Solar system and reference sizes<input type="checkbox" id="s-sol"></label>
+<p>Orbits are laid round the hole at the same true scale as everything else. The key at the bottom left shows how big familiar things would look beside the hole. Zoom out for larger ones, or in for smaller ones.</p>
+<label class="t" for="s-fast">Fast-forward the planets<input type="checkbox" id="s-fast"></label>
+<p id="solt"></p>
+<label class="t" for="s-lens">Bend light (gravity on)<input type="checkbox" id="s-lens"></label>
+<label class="t" for="s-dop">Doppler and gravity colour shift<input type="checkbox" id="s-dop"></label>
+<h3>Accretion disk</h3>
+<label class="t" for="s-disk">Show the disk<input type="checkbox" id="s-disk"></label>
+<label class="s" for="s-dout">Outer edge<output></output><input type="range" id="s-dout" min="5" max="25" step="0.5"></label>
+<label class="s" for="s-dtemp">Temperature<output></output><input type="range" id="s-dtemp" min="2" max="14" step="0.1"></label>
+<label class="s" for="s-dbri">Brightness<output></output><input type="range" id="s-dbri" min="0.1" max="2.5" step="0.05"></label>
+<h3>Camera</h3><div class="chips" id="views" role="group" aria-label="Viewpoints"></div>
+<label class="s" for="s-dist">Distance<output></output><input type="range" id="s-dist" min="0" max="1" step="0.001"></label>
+<label class="s" for="s-fov">Field of view<output></output><input type="range" id="s-fov" min="40" max="90" step="1"></label>
+<label class="t" for="s-drift">Slow camera drift<input type="checkbox" id="s-drift"></label></div></section>
+
+<section class="sheet" id="sh-about" aria-label="About" hidden><header><h2>What you are seeing</h2><button data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="body">
+<h3>Getting around</h3><p>Drag to orbit. Pinch or scroll to move closer. Drag with two fingers, or with the right mouse button, to look away from the hole, and double-tap to look back. While you follow an orbiter, dragging and zooming move you round it instead.</p>
+<h3>What is computed</h3><p>Light follows the exact paths of general relativity around a black hole that does not spin (the Schwarzschild solution). Every distance is counted in horizon radii. The dark circle is the shadow, about 2.6 times wider than the horizon itself. Anything behind the hole appears as a ring or as two images.</p>
+<p>Every orbit is a circle at the speed the same equations demand. Nothing can circle steadily inside 3 radii, so launches start at 3.5.</p>
+<p>The four holes are four separate scenes under the same sky. Everything in a scene is at its true size beside the hole and the other objects, which is why each hole has different company: asteroids at 10 Suns, planets at 10,000, stars at 4.3 million, and whole planetary systems at 6.5 billion.</p>
+<h3>Solar system overlay</h3><p>Planets start about where they are today and move at the speeds they really have around the Sun. Next to the orbiters they barely move: Earth travels at 0.01% of light speed. Orbits are drawn as circles in one plane, on top of the view and not bent by the hole.</p>
+<h3>What is real</h3><p>All the stars are real. The catalogue holds 119,171, and the brighter ones show, sitting at their true positions with their catalogued brightness and colour, so the constellations are there. The Milky Way is drawn from counts of 1.8 billion stars measured by the Gaia spacecraft.</p>
+<h3>What is not</h3><p>The accretion disk’s temperatures are chosen for looks: a real one can be far hotter. The nebula, the galaxies, the faint blue of empty space, and the Milky Way’s colours and finest texture are generated. The galaxies are larger and closer together than real ones. The orbiters are really this size, rounded from published measurements (the giant stars’ sizes are the least certain), but gathering them here is make-believe. Many would be torn apart by tides this close in. Their surfaces are painted, not photographed, and they appear where they are now, without the delay of light. The disk is a thin model, not a gas simulation.</p>
+<h3>Sources</h3><p>HYG star database 4.1 by David Nash (CC BY-SA). Star counts from ESA Gaia DR3, processed by DPAC, through the MAST public archive.</p></div></section>
+
+<nav id="dock" aria-label="Controls">
+<button id="b-play" aria-label="Pause time"><svg viewBox="0 0 24 24"><path id="playp" d="M9 5v14M15 5v14"/></svg><span>Pause</span></button>
+<button data-sheet="orbits" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/></svg>Orbits</button>
+<button data-sheet="background" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M10 4l1.600 4.400L16 10l-4.400 1.600L10 16l-1.600-4.400L4 10l4.400-1.600zM18 15v5M15.500 17.500h5M19 4v2"/></svg>Background</button>
+<button data-sheet="hole" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg>Hole</button>
+<button data-sheet="about" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/></svg>About</button></nav>
+<button id="show" aria-label="Show controls"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+<div id="load"><b></b><p id="lmsg" role="status">Loading the star map…</p></div>
+<script src="shaders.js"></script>
+<script src="physics.js"></script>
+<script src="sky-data.js"></script>
+<script src="app.js"></script>
+</body></html>
