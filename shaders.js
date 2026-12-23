@@ -188,7 +188,7 @@ vec3 sky(vec3 n,vec3 dx,vec3 dy){vec3 neb=uAmt.w>0.?nebula(n,dx,dy)*uAmt.w:vec3(
   c+=galaxies(n,dx,dy,44.,.18,.10*oc,.6,3);
   c*=exp(-30.*dot(m,vec3(.33)))*(.35+.55*min(oc,1.));}
  // empty space is a near-black blue, so the hole is the only true black
- return c+m*uAmt.y+neb+vec3(.0030,.0035,.0050)*uVoid;}
+ return c+m*uAmt.y+neb+vec3(.0061,.0071,.0098)*uVoid;}
 
 // lumpy, cratered rock: surface radius along direction n
 float rock(vec3 n,float sd){float r=.82+.46*(fbm(n*1.35+sd,3)-.5)+.05*(vn(n*9.+sd)-.5);

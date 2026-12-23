@@ -104,11 +104,12 @@ const HOLES = [
 const hole = () => HOLES[set.mass], rs = () => 2.95325 * hole().m, homeR = () => hole().home * Math.min(1.5, Math.max(1, 2.5 - innerWidth / innerHeight)); // rs: horizon radius in km
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DEF = { fov: 55, speed: .4, lens: true, objs: true, paths: false, dop: true, drift: !calm, star: 1, milky: 1, gal: 1, neb: 1, void: 1, sol: false, names: true, fast: false, exp: 0, disk: false, dout: 12, dtemp: 5, dbri: 1, mass: 2, q: 'auto' };
-const set = { ...DEF }; try { const v3 = localStorage.getItem('bhv3'), v2 = v3 || localStorage.getItem('bhv2'), old = JSON.parse(v2 || localStorage.getItem('bhv1') || '{}');
+const set = { ...DEF }; try { const v4 = localStorage.getItem('bhv4'), v3 = v4 || localStorage.getItem('bhv3'), v2 = v3 || localStorage.getItem('bhv2'), old = JSON.parse(v2 || localStorage.getItem('bhv1') || '{}');
   if (!v3) for (const k of ['paths', 'speed']) delete old[k]; // calmer starting values
+  if (!v4 && old.void >= 0 && old.void !== 1) old.void = Math.min(2, old.void / 2); // empty space at 100% is now twice as bright; a level someone picked keeps its look
   if (!v2) for (const k of ['fov', 'star', 'milky', 'gal', 'mass', 'dtemp']) delete old[k]; // these scales changed
-  for (const k in DEF) if (typeof old[k] === typeof DEF[k]) set[k] = old[k]; if (!HOLES[set.mass]) set.mass = 2; } catch {}
-const save = () => { try { localStorage.setItem('bhv3', JSON.stringify(set)); } catch {} };
+  for (const k in DEF) if (typeof old[k] === typeof DEF[k] && old[k] === old[k]) set[k] = old[k]; if (!HOLES[set.mass]) set.mass = 2; } catch {}
+const save = () => { try { localStorage.setItem('bhv4', JSON.stringify(set)); } catch {} };
 let playing = true, dirty = 3;
 
 /* ---------- vectors and camera ---------- */
