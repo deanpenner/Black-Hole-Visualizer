@@ -244,7 +244,7 @@ function overlay(Fw, R, U, tx, ty) {
   oc.font = '500 13px "Hanken Grotesk", system-ui, sans-serif'; oc.lineWidth = 1.3; oc.lineJoin = 'round';
   const labels = [];
   if (set.sol) { // size key, bottom left: how big familiar things would look at the hole's distance
-    const px = w / 2 / tx / cam.r / rs(), cap = Math.min(w, h) * .15, on = SIZES.filter(S => S[1] * px > 1.2 && S[1] * px < cap); let y = h - botY, L = 0; const text = (t, x, y, ink) => { oc.lineWidth = 3; oc.strokeStyle = 'rgba(0,0,0,.85)'; oc.strokeText(t, x, y); oc.fillStyle = ink; oc.fillText(t, x, y); taken.push([x - 30, y, oc.measureText(t).width + 30]); };
+    const px = w / 2 / tx / cam.r / rs(), cap = Math.min(w, h) * .105, on = SIZES.filter(S => S[1] * px > 1.2 && S[1] * px < cap); let y = h - botY, L = 0; const text = (t, x, y, ink) => { oc.lineWidth = 3; oc.strokeStyle = 'rgba(0,0,0,.85)'; oc.strokeText(t, x, y); oc.fillStyle = ink; oc.fillText(t, x, y); taken.push([x - 30, y, oc.measureText(t).width + 30]); };
     for (const S of on) L = Math.max(L, S[1] * px);
     for (const [name, km] of on) { const q = km * px, x = 16 + L, half = Math.max(9, q + 3); y -= half; oc.beginPath(); oc.arc(x, y, q, 0, 7); oc.fillStyle = 'rgba(255,223,154,.28)'; oc.fill(); oc.lineWidth = 1.3; oc.strokeStyle = '#ffdf9a'; oc.stroke(); text(name, 16 + 2 * L + 9, y + 4, '#ffdf9a'); y -= half; }
     if (on.length) text('True size, if it were beside the hole', 16, y - 6, '#ddd');
