@@ -24,13 +24,22 @@ canvas{transition:opacity .22s}.swap canvas{opacity:0}
 #read{position:fixed;top:calc(74px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));pointer-events:none;text-shadow:0 0 6px #000,0 0 2px #000;max-width:min(330px,80vw)}
 #read h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #read p{margin:0;font-size:14px;color:#d5d2cc;font-variant-numeric:tabular-nums}
-#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px}
+#dock div{display:flex;justify-content:center}
+#dock div button{flex:1 1 auto}
+#dock .quick{gap:4px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:4px}
+#dock .quick button{display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 10px;font-size:14px;min-height:40px;white-space:nowrap}
+#dock .quick i{flex:none;width:30px;height:18px;border-radius:9px;background:#ffffff2e;position:relative}
+#dock .quick i:after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .15s}
+#dock .quick [aria-checked=true]{color:var(--ink)}
+#dock .quick [aria-checked=true] i{background:var(--hot)}
+#dock .quick [aria-checked=true] i:after{transform:translateX(12px)}
 #dock button{min-width:60px;padding:7px 5px 5px;font-size:13px;display:grid;justify-items:center;gap:2px;color:var(--dim)}
 #dock button:hover,#dock [aria-expanded=true]{color:var(--ink)}
 #dock [aria-expanded=true]{background:#ffffff1a}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sheet{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;
- left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom));max-height:46%;overflow:hidden}
+ left:8px;right:8px;bottom:var(--dock,126px);max-height:46%;overflow:hidden}
 .sheet[hidden]{display:none}
 .sheet header{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 0 16px}
 .sheet h2{font-size:18px;font-weight:650;margin:0}
@@ -76,6 +85,7 @@ select{min-height:44px;background:#232327;border:1px solid var(--line);border-ra
 body:not(.bare) #show{display:none}
 .bare #dock,.bare #holes,.bare #read,.bare .sheet{display:none}
 @media(min-width:760px){.side #dock{left:calc(50% - 183px)}}
+@media(min-width:1000px),(max-height:500px) and (min-width:620px){body:not(.side) #dock{flex-direction:row}body:not(.side) #dock .quick{border:0;margin:0;padding:0;border-right:1px solid var(--line);padding-right:4px;margin-right:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="cv" tabindex="0" aria-label="Black hole view. Drag to orbit, scroll or pinch to zoom. Arrow keys orbit, plus and minus zoom, space pauses."></canvas>
@@ -136,11 +146,12 @@ body:not(.bare) #show{display:none}
 <h3>Sources</h3><p>HYG star database 4.1 by David Nash (CC BY-SA). Star counts from ESA Gaia DR3, processed by DPAC, through the MAST public archive.</p></div></section>
 
 <nav id="dock" aria-label="Controls">
-<button id="b-play" aria-label="Pause time"><svg viewBox="0 0 24 24"><path id="playp" d="M9 5v14M15 5v14"/></svg><span>Pause</span></button>
+<div class="quick"><button id="q-objs" role="switch" aria-checked="true"><i></i>Objects</button><button id="q-sol" role="switch" aria-checked="false"><i></i>Solar system</button></div>
+<div><button id="b-play" aria-label="Pause time"><svg viewBox="0 0 24 24"><path id="playp" d="M9 5v14M15 5v14"/></svg><span>Pause</span></button>
 <button data-sheet="orbits" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/></svg>Orbits</button>
 <button data-sheet="background" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M10 4l1.600 4.400L16 10l-4.400 1.600L10 16l-1.600-4.400L4 10l4.400-1.600zM18 15v5M15.500 17.500h5M19 4v2"/></svg>Background</button>
 <button data-sheet="hole" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg>Hole</button>
-<button data-sheet="about" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/></svg>About</button></nav>
+<button data-sheet="about" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/></svg>About</button></div></nav>
 <button id="show" aria-label="Show controls"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
 <div id="load"><b></b><p id="lmsg" role="status">Loading the star map…</p></div>
 <script src="shaders.js"></script>

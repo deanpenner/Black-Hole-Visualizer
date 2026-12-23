@@ -77,37 +77,38 @@ const SUN = 695700, AU = 1.495979e8;
 const HOLES = [
   { n: 'Stellar', s: '10 Suns', m: 10, home: 34, T: 11, w: '59 km across', d: 'It is about as wide as a city, so its company is comets, asteroids and small moons.',
     things: [
-      { n: 'Halley’s Comet', k: 8, km: 5.5, c: [.6, .82, 1], at: [4.4, .5, 1.1, 2.2] }, { n: 'Deimos', k: 7, km: 6.2, c: [.80, .68, .56] }, { n: 'Asteroid Eros', k: 7, km: 8.4, c: [.88, .64, .44] },
-      { n: 'Phobos', k: 7, km: 11.1, c: [.78, .62, .52], at: [9, .12, 2.6, .5] }, { n: 'Neutron star', k: 4, km: 12, T: 30, c: [.65, .78, 1], at: [6.4, .2, .4, 4.7] },
-      { n: 'Asteroid Ida', k: 7, km: 15.7, c: [.80, .74, .62], at: [13, .06, 1.8, 5.6] }, { n: 'Saturn’s moon Phoebe', k: 7, km: 106.5, c: [.62, .60, .60], at: [21, .16, .4, 1.6] }],
+      { n: 'Halley’s Comet', k: 8, km: 5.5, c: [.6, .82, 1] }, { n: 'Deimos', k: 7, km: 6.2, c: [.80, .68, .56] }, { n: 'Asteroid Eros', k: 7, km: 8.4, c: [.88, .64, .44] },
+      { n: 'Phobos', k: 7, km: 11.1, c: [.78, .62, .52] }, { n: 'Neutron star', k: 4, km: 12, T: 30, c: [.65, .78, 1], at: [7, .2, .4, 4.7] },
+      { n: 'Asteroid Ida', k: 7, km: 15.7, c: [.80, .74, .62], at: [14, .06, 1.8, 5.6] }, { n: 'Saturn’s moon Phoebe', k: 7, km: 106.5, c: [.62, .60, .60] }],
     wild: [{ n: 'Asteroid', k: 7, w: 42, km: [3, 45] }, { n: 'Comet', k: 8, w: 24, km: [2, 20] }, { n: 'Small moon', k: 7, w: 18, km: [50, 130] }, { n: 'Neutron star', k: 4, w: 16, km: [11, 13], T: [18, 40], c: [.65, .78, 1] }] },
   { n: 'Intermediate', s: '10,000 Suns', m: 1e4, home: 36, T: 7.5, w: '59,000 km across', d: 'It is more than four Earths wide, so its company is planets.',
     things: [
-      { n: 'Moon', k: 2, km: 1737, c: [.75, .74, .72] }, { n: 'Mars', k: 9, km: 3390, c: [1, .55, .36], at: [4.2, .3, 1.1, 2.4] }, { n: 'White dwarf Sirius B', k: 4, km: 5840, T: 25, c: [.72, .84, 1] },
-      { n: 'Earth', k: 0, km: 6371, c: [.35, .62, 1], at: [6, .15, 2.6, .5] }, { n: 'Neptune', k: 6, km: 24622, c: [.28, .48, 1], at: [9, .08, .4, 4.4] }, { n: 'Uranus', k: 6, km: 25362, c: [.55, .88, .92] },
-      { n: 'Saturn', k: 1, km: 58232, c: [.95, .80, .55], at: [15.5, .1, 1.8, 5.5] }, { n: 'Jupiter', k: 10, km: 69911, c: [.92, .72, .52], at: [23, .05, .4, 1.7] }, { n: 'Red dwarf Proxima', k: 4, km: 107280, T: 3, c: [1, .5, .3] }],
+      { n: 'Moon', k: 2, km: 1737, c: [.75, .74, .72] }, { n: 'Mars', k: 9, km: 3390, c: [1, .55, .36] }, { n: 'White dwarf Sirius B', k: 4, km: 5840, T: 25, c: [.72, .84, 1] },
+      { n: 'Earth', k: 0, km: 6371, c: [.35, .62, 1], at: [6.5, .15, .4, 4.6] }, { n: 'Neptune', k: 6, km: 24622, c: [.28, .48, 1], at: [14, .1, 1.8, 5.6] }, { n: 'Uranus', k: 6, km: 25362, c: [.55, .88, .92] },
+      { n: 'Saturn', k: 1, km: 58232, c: [.95, .80, .55] }, { n: 'Jupiter', k: 10, km: 69911, c: [.92, .72, .52] }, { n: 'Red dwarf Proxima', k: 4, km: 107280, T: 3, c: [1, .5, .3] }],
     wild: [{ n: 'Rocky world', k: 2, w: 14, km: [1500, 7000] }, { n: 'Ocean world', k: 0, w: 18, km: [4000, 12000] }, { n: 'Lava world', k: 3, w: 15, km: [3000, 12000] }, { n: 'Ice giant', k: 6, w: 15, km: [16000, 30000] },
       { n: 'Ringed giant', k: 1, w: 15, km: [40000, 75000] }, { n: 'Gas giant', k: 10, w: 11, km: [45000, 90000] }, { n: 'White dwarf', k: 4, w: 6, km: [5000, 12000], T: [9, 25], c: [.8, .88, 1] }, { n: 'Red dwarf', k: 4, w: 6, km: [7e4, 1.3e5], T: [2.6, 3.4], c: [1, .5, .3] }] },
   { n: 'Sagittarius A*', s: '4.3 million Suns', m: 4.3e6, home: 34, T: 5, w: '25 million km across', d: 'It sits at the centre of our galaxy and is 18 Suns wide, so its company is stars.',
     things: [
-      { n: 'Sun', k: 4, km: SUN, T: 5.8, c: [1, .95, .8], at: [4.2, .3, 1.1, 2.4] }, { n: 'Sirius', k: 4, km: 1.713 * SUN, T: 9.9, c: [.8, .88, 1], at: [5.8, .15, 2.6, .5] }, { n: 'Spica', k: 4, km: 7.47 * SUN, T: 25, c: [.62, .75, 1], at: [8.5, .1, .4, 4.4] },
-      { n: 'Pollux', k: 4, km: 9.06 * SUN, T: 4.6, c: [1, .78, .52] }, { n: 'Arcturus', k: 4, km: 25.4 * SUN, T: 4.3, c: [1, .72, .45], at: [13, .06, 1.8, 5.6] }, { n: 'Aldebaran', k: 4, km: 45.1 * SUN, T: 3.9, c: [1, .62, .36] },
-      { n: 'Rigel', k: 4, km: 74.1 * SUN, T: 12.1, c: [.7, .82, 1], at: [23, .1, .4, 1.7] }],
+      { n: 'Sun', k: 4, km: SUN, T: 5.8, c: [1, .95, .8], at: [6.5, .15, .4, 4.6] }, { n: 'Sirius', k: 4, km: 1.713 * SUN, T: 9.9, c: [.8, .88, 1] }, { n: 'Spica', k: 4, km: 7.47 * SUN, T: 25, c: [.62, .75, 1] },
+      { n: 'Pollux', k: 4, km: 9.06 * SUN, T: 4.6, c: [1, .78, .52] }, { n: 'Arcturus', k: 4, km: 25.4 * SUN, T: 4.3, c: [1, .72, .45], at: [15, .06, 1.8, 5.6] }, { n: 'Aldebaran', k: 4, km: 45.1 * SUN, T: 3.9, c: [1, .62, .36] },
+      { n: 'Rigel', k: 4, km: 74.1 * SUN, T: 12.1, c: [.7, .82, 1] }],
     wild: [{ n: 'Red dwarf', k: 4, w: 12, km: [2e5, 4e5], T: [2.7, 3.6], c: [1, .5, .3] }, { n: 'Yellow star', k: 4, w: 20, km: [6e5, 1.1e6], T: [5, 6.2], c: [1, .93, .75] }, { n: 'Blue star', k: 4, w: 24, km: [2e6, 9e6], T: [12, 28], c: [.62, .76, 1] },
       { n: 'Orange giant', k: 4, w: 28, km: [7e6, 3.6e7], T: [3.7, 4.7], c: [1, .68, .4] }, { n: 'Blue supergiant', k: 4, w: 16, km: [3e7, 5.5e7], T: [10, 22], c: [.68, .8, 1] }] },
   { n: 'M87*', s: '6.5 billion Suns', m: 6.5e9, home: 22, T: 3.4, w: '257 AU across', d: 'It is four times as wide as Neptune’s orbit, so even the largest stars are specks beside it and whole planetary systems can go round it.',
     things: [
-      { n: 'Betelgeuse', k: 4, km: 764 * SUN, T: 3.6, c: [1, .55, .32], at: [3.8, .3, 1.1, 2.4] }, { n: 'VY Canis Majoris', k: 4, km: 1420 * SUN, T: 3.4, c: [1, .45, .26], at: [5, .15, 2.6, .5] },
-      { n: 'Whole solar system', k: 11, km: 30.07 * AU, c: [.62, .80, 1], at: [6.6, .1, .4, 4.5] }, { n: 'HL Tauri’s disk', k: 12, km: 100 * AU, c: [1, .66, .40], at: [9, .06, 1.8, 5.7] },
-      { n: 'Fomalhaut’s dust ring', k: 13, km: 143 * AU, c: [.78, .86, 1], at: [13, .12, .4, 1.4] }],
+      { n: 'Betelgeuse', k: 4, km: 764 * SUN, T: 3.6, c: [1, .55, .32] }, { n: 'VY Canis Majoris', k: 4, km: 1420 * SUN, T: 3.4, c: [1, .45, .26] },
+      { n: 'Whole solar system', k: 11, km: 30.07 * AU, c: [.62, .80, 1], at: [6.6, .1, .4, 4.5] }, { n: 'HL Tauri’s disk', k: 12, km: 100 * AU, c: [1, .66, .40], at: [11, .06, 1.8, 5.7] },
+      { n: 'Fomalhaut’s dust ring', k: 13, km: 143 * AU, c: [.78, .86, 1] }],
     wild: [{ n: 'Red supergiant', k: 4, w: 30, km: [4e8, 1.05e9], T: [3.2, 3.9], c: [1, .5, .3] }, { n: 'Planetary system', k: 11, w: 22, km: [3e9, 9e9], c: [.62, .80, 1] }, { n: 'Planet-forming disk', k: 12, w: 26, km: [8e9, 2.4e10], c: [1, .66, .4] }, { n: 'Dust ring', k: 13, w: 22, km: [9e9, 2.6e10], c: [.78, .86, 1] }] }];
 const hole = () => HOLES[set.mass], rs = () => 2.95325 * hole().m, homeR = () => hole().home * Math.min(1.5, Math.max(1, 2.5 - innerWidth / innerHeight)); // rs: horizon radius in km
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DEF = { fov: 55, speed: .7, lens: true, paths: true, dop: true, drift: !calm, star: 1, milky: 1, gal: 1, neb: 1, void: 1, sol: false, names: true, fast: false, exp: 0, disk: false, dout: 12, dtemp: 5, dbri: 1, mass: 2, q: 'auto' };
-const set = { ...DEF }; try { const v2 = localStorage.getItem('bhv2'), old = JSON.parse(v2 || localStorage.getItem('bhv1') || '{}');
+const DEF = { fov: 55, speed: .4, lens: true, objs: true, paths: false, dop: true, drift: !calm, star: 1, milky: 1, gal: 1, neb: 1, void: 1, sol: false, names: true, fast: false, exp: 0, disk: false, dout: 12, dtemp: 5, dbri: 1, mass: 2, q: 'auto' };
+const set = { ...DEF }; try { const v3 = localStorage.getItem('bhv3'), v2 = v3 || localStorage.getItem('bhv2'), old = JSON.parse(v2 || localStorage.getItem('bhv1') || '{}');
+  if (!v3) for (const k of ['paths', 'speed']) delete old[k]; // calmer starting values
   if (!v2) for (const k of ['fov', 'star', 'milky', 'gal', 'mass', 'dtemp']) delete old[k]; // these scales changed
   for (const k in DEF) if (typeof old[k] === typeof DEF[k]) set[k] = old[k]; if (!HOLES[set.mass]) set.mass = 2; } catch {}
-const save = () => { try { localStorage.setItem('bhv2', JSON.stringify(set)); } catch {} };
+const save = () => { try { localStorage.setItem('bhv3', JSON.stringify(set)); } catch {} };
 let playing = true, dirty = 3;
 
 /* ---------- vectors and camera ---------- */
@@ -131,6 +132,7 @@ const nebM = (() => { const x = norm(cross([0, 1, 0], nebDir)), y = cross(nebDir
 
 /* ---------- things in orbit ---------- */
 const wide = km => { const d = km * 2, f = v => (+v.toPrecision(3)).toLocaleString('en'); return d >= 1e9 ? f(d / 1e9) + ' billion km' : d >= 1e6 ? f(d / 1e6) + ' million km' : f(d) + ' km'; };
+const vis = () => set.objs ? objs : []; // what is drawn; the switch in the bottom bar hides them without removing them
 let objs = [], simT = 0, spin = 0, uid = 1; const MAXO = 10;
 const span = o => o.size * (o.k === 1 ? 2.25 : 1); // half-width in hole radii, rings included
 const nearest = size => Math.max(3.5, size * 2.4 + 3); // closest launch that is steady and clears the hole
@@ -196,13 +198,13 @@ function draw() {
   const common = u => { gl.uniform3fv(u.uX, cam.x); gl.uniform3fv(u.uF, Fw); gl.uniform3fv(u.uR, R); gl.uniform3fv(u.uU, U); gl.uniform2f(u.uTan, tx, ty); gl.uniform2f(u.uShift, shiftX, shiftY); gl.uniformMatrix3fv(u.uSky, false, sky); };
   let u = scene.u; gl.useProgram(scene.p); common(u);
   gl.uniform1f(u.uPix, pix); gl.uniform1f(u.uRc, cam.r); gl.uniform1f(u.uAc, ac); gl.uniform1f(u.uMass, m); gl.uniform1f(u.uTime, simT); gl.uniform1f(u.uSpin, spin); gl.uniform1f(u.uVoid, set.void); gl.uniform1f(u.uGain, 1);
-  gl.uniform4f(u.uAmt, set.star, set.milky, set.gal, set.neb); gl.uniformMatrix3fv(u.uNebM, false, nebM); bind(5, gl.TEXTURE_2D, nebT, u.uNeb); gl.uniform1f(u.uDop, set.dop && m ? 1 : 0); gl.uniform1i(u.uN, objs.length); gl.uniform1f(u.uPaths, set.paths ? .42 : 0);
+  gl.uniform4f(u.uAmt, set.star, set.milky, set.gal, set.neb); gl.uniformMatrix3fv(u.uNebM, false, nebM); bind(5, gl.TEXTURE_2D, nebT, u.uNeb); gl.uniform1f(u.uDop, set.dop && m ? 1 : 0); gl.uniform1i(u.uN, vis().length); gl.uniform1f(u.uPaths, set.paths ? .26 : 0);
   gl.uniform4f(u.uDisk, set.disk ? 1 : 0, set.dout, set.dtemp, set.dbri);
   let light = [.5, .55, .67, 0];
-  objs.forEach((o, i) => { const p = posOf(o); if (o.k === 4 && !light[3]) light = [...p, 1];
+  vis().forEach((o, i) => { const p = posOf(o); if (o.k === 4 && !light[3]) light = [...p, 1];
     fo[0].set([...p, o.size], i * 4); fo[1].set([...velOf(o), o.k], i * 4); fo[2].set([...o.N, o.hue], i * 4); fo[3].set([...o.U, o.psi % (2 * Math.PI)], i * 4); fo[4].set(o.k === 4 ? [o.T, 0, 0, o.seed] : [...o.c, o.seed], i * 4);
     trail.fill(o.r, i * 128, i * 128 + 128); });
-  if (objs.length) { gl.uniform4fv(u.uOp, fo[0]); gl.uniform4fv(u.uOv, fo[1]); gl.uniform4fv(u.uOn, fo[2]); gl.uniform4fv(u.uOu, fo[3]); gl.uniform4fv(u.uOs, fo[4]);
+  if (vis().length) { gl.uniform4fv(u.uOp, fo[0]); gl.uniform4fv(u.uOv, fo[1]); gl.uniform4fv(u.uOn, fo[2]); gl.uniform4fv(u.uOu, fo[3]); gl.uniform4fv(u.uOs, fo[4]);
     gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, trailT); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 128, 10, gl.RED, gl.FLOAT, trail); }
   gl.uniform4fv(u.uLight, light);
   bind(0, gl.TEXTURE_2D, lutT, u.uLut); bind(1, gl.TEXTURE_2D, escT, u.uEsc); bind(2, gl.TEXTURE_2D, trailT, u.uTrail); bind(3, gl.TEXTURE_CUBE_MAP, milky, u.uMilky); bind(4, gl.TEXTURE_2D_ARRAY, gal, u.uGal); tri();
@@ -234,7 +236,7 @@ const pace = () => 10 ** set.speed * 9.851e-6 * hole().m / 86400; // days that p
 const solarPace = () => set.fast ? 365.26 / 20 : pace();
 const ov = $('ov'), oc = ov.getContext('2d'); let drawn = false;
 function overlay(Fw, R, U, tx, ty) {
-  const names = set.names && objs.length; if (!set.sol && !names && !drawn) return; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+  const names = set.names && vis().length; if (!set.sol && !names && !drawn) return; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
   if (ov.width !== Math.round(w * d) || ov.height !== Math.round(h * d)) { ov.width = Math.round(w * d); ov.height = Math.round(h * d); }
   oc.setTransform(d, 0, 0, d, 0, 0); oc.clearRect(0, 0, w, h); drawn = set.sol || names; if (!drawn) return;
   const eye = cam.x.map(v => v * cam.r), taken = [], top = topY;
@@ -242,7 +244,7 @@ function overlay(Fw, R, U, tx, ty) {
   oc.font = '500 13px "Hanken Grotesk", system-ui, sans-serif'; oc.lineWidth = 1.3; oc.lineJoin = 'round';
   const labels = [];
   if (set.sol) { // size key, bottom left: how big familiar things would look at the hole's distance
-    const px = w / 2 / tx / cam.r / rs(), cap = Math.min(w, h) * .15, on = SIZES.filter(S => S[1] * px > 1.2 && S[1] * px < cap); let y = h - 104, L = 0; const text = (t, x, y, ink) => { oc.lineWidth = 3; oc.strokeStyle = 'rgba(0,0,0,.85)'; oc.strokeText(t, x, y); oc.fillStyle = ink; oc.fillText(t, x, y); taken.push([x - 30, y, oc.measureText(t).width + 30]); };
+    const px = w / 2 / tx / cam.r / rs(), cap = Math.min(w, h) * .15, on = SIZES.filter(S => S[1] * px > 1.2 && S[1] * px < cap); let y = h - botY, L = 0; const text = (t, x, y, ink) => { oc.lineWidth = 3; oc.strokeStyle = 'rgba(0,0,0,.85)'; oc.strokeText(t, x, y); oc.fillStyle = ink; oc.fillText(t, x, y); taken.push([x - 30, y, oc.measureText(t).width + 30]); };
     for (const S of on) L = Math.max(L, S[1] * px);
     for (const [name, km] of on) { const q = km * px, x = 16 + L, half = Math.max(9, q + 3); y -= half; oc.beginPath(); oc.arc(x, y, q, 0, 7); oc.fillStyle = 'rgba(255,223,154,.28)'; oc.fill(); oc.lineWidth = 1.3; oc.strokeStyle = '#ffdf9a'; oc.stroke(); text(name, 16 + 2 * L + 9, y + 4, '#ffdf9a'); y -= half; }
     if (on.length) text('True size, if it were beside the hole', 16, y - 6, '#ddd');
@@ -271,7 +273,7 @@ function overlay(Fw, R, U, tx, ty) {
   for (const [name, ink, pts, own] of labels) { // widest rings first, each in clear space
     const tw = oc.measureText(name).width; let done = false;
     for (let k = 0; k < (own ? 5 : 9) && !done; k++) for (let i = 0; i < pts.length && !done; i += 4) { const p = pts[own ? i : (i * 7 + 20) % pts.length]; if (!p) continue; const x = p[0] + 8, y = p[1] + 4 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 17;
-      if (x < 8 || x + tw > w - 8 || y < top || y > h - 96 || taken.some(t => x < t[0] + t[2] + 6 && t[0] < x + tw + 6 && Math.abs(y - t[1]) < 17)) continue;
+      if (x < 8 || x + tw > w - 8 || y < top || y > h - botY + 8 || taken.some(t => x < t[0] + t[2] + 6 && t[0] < x + tw + 6 && Math.abs(y - t[1]) < 17)) continue;
       taken.push([x, y, tw]); oc.lineWidth = 3; oc.strokeStyle = 'rgba(0,0,0,.85)'; oc.strokeText(name, x, y); oc.fillStyle = ink; oc.fillText(name, x, y); done = true; } }
 }
 
@@ -280,7 +282,7 @@ const lerp = (a, b, t) => a + (b - a) * t, ptr = new Map(); let shT = [0, 0];
 function tick(dt) { // seconds; returns whether anything moved
   let mv = false; const k = 1 - Math.exp(-dt * 7);
   if (playing && set.sol) { days += dt * solarPace(); mv = true; }
-  if (playing && (objs.length || set.disk)) { advance(dt * 10 ** set.speed); mv = true; }
+  if (playing && (vis().length || set.disk)) { advance(dt * 10 ** set.speed); mv = true; }
   if (cam.fly) { const f = cam.fly; f.t = Math.min(1, f.t + dt / 1.6); const s = f.t * f.t * (3 - 2 * f.t); let x = add(f.x0.map(v => v * (1 - s)), f.x1, s); if (Math.hypot(...x) < .05) x = add(x, f.u0, .3);
     cam.x = norm(x); let up = add(f.u0.map(v => v * (1 - s)), f.u1, s); up = add(up, cam.x, -dot(up, cam.x)); if (Math.hypot(...up) > .02) cam.up = norm(up); cam.yaw = f.y * (1 - s); cam.pitch = f.p * (1 - s); if (f.t >= 1) cam.fly = null; mv = true; }
   if (Math.abs(cam.tr / cam.r - 1) > 1e-4) { cam.r = Math.exp(lerp(Math.log(cam.r - 1), Math.log(cam.tr - 1), k)) + 1; mv = true; }
@@ -317,9 +319,9 @@ function readout() {
 const stat = o => { const v = Math.hypot(...velOf(o)); return `${wide(o.km)} wide, ${(v * 100).toFixed(0)}% of light speed`; };
 
 /* ---------- interface ---------- */
-let open = null; let topY = 130; const sheets = [...document.querySelectorAll('.sheet')];
+let open = null; let topY = 130, botY = 104; const sheets = [...document.querySelectorAll('.sheet')];
 function show(n) { open = open === n ? null : n; for (const s of sheets) s.hidden = s.id !== 'sh-' + open; for (const b of document.querySelectorAll('[data-sheet]')) b.setAttribute('aria-expanded', b.dataset.sheet === open); frameView(); }
-function frameView() { dirty = 3; topY = $('read').getBoundingClientRect().bottom + 16; const s = open && !document.body.classList.contains('bare') && $('sh-' + open), wide = innerWidth >= 760; document.body.classList.toggle('side', !!s && wide); if (!s) { shT = [0, 0]; return; } const r = s.getBoundingClientRect(); shT = wide ? [-(r.width + 16) / innerWidth, 0] : [0, (innerHeight - r.top) / innerHeight * .92]; }
+function frameView() { dirty = 3; topY = $('read').getBoundingClientRect().bottom + 16; const s = open && !document.body.classList.contains('bare') && $('sh-' + open), wide = innerWidth >= 760; document.body.classList.toggle('side', !!s && wide); const dk = $('dock').getBoundingClientRect(); botY = dk.height ? innerHeight - dk.top + 18 : 24; document.documentElement.style.setProperty('--dock', botY - 10 + 'px'); if (!s) { shT = [0, 0]; return; } const r = s.getBoundingClientRect(); shT = wide ? [-(r.width + 16) / innerWidth, 0] : [0, (innerHeight - r.top) / innerHeight * .92]; }
 document.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => show(b.dataset.sheet)); document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => show(open));
 function play(v) { playing = v; $('playp').setAttribute('d', v ? 'M9 5v14M15 5v14' : 'M8 5l11 7-11 7z'); $('b-play').lastElementChild.textContent = v ? 'Pause' : 'Play'; $('b-play').setAttribute('aria-label', v ? 'Pause time' : 'Resume time'); dirty = 3; }
 $('b-play').onclick = () => play(!playing);
@@ -327,7 +329,10 @@ const disk = v => { set.disk = v; $('s-disk').checked = v; save(); dirty = 3; };
 
 const fill = e => e.style.setProperty('--f', (e.value - e.min) / (e.max - e.min) * 100 + '%'); let sliding = false;
 const TXT = { fov: v => Math.round(v * 10) / 10 + '°', speed: v => fmtT(10 ** v) + ' each second', star: v => Math.round(v * 100) + '%', milky: v => Math.round(v * 100) + '%', gal: v => Math.round(v * 100) + '%', neb: v => Math.round(v * 100) + '%', void: v => Math.round(v * 100) + '%', exp: v => (v > 0 ? '+' : '') + (+v).toFixed(1), dout: v => v + ' radii', dtemp: v => (v * 1000).toLocaleString('en') + ' K', dbri: v => Math.round(v * 100) + '%' };
-function sync() { for (const k in DEF) { const e = $('s-' + k); if (!e) continue; if (e.type === 'checkbox') e.checked = set[k]; else { e.value = set[k]; if (e.type === 'range') { fill(e); e.previousElementSibling.textContent = TXT[k](set[k]); } } } syncDist(); }
+function sync() { for (const k in DEF) { const e = $('s-' + k); if (!e) continue; if (e.type === 'checkbox') e.checked = set[k]; else { e.value = set[k]; if (e.type === 'range') { fill(e); e.previousElementSibling.textContent = TXT[k](set[k]); } } } syncDist(); markQuick(); }
+function markQuick() { for (const k of ['objs', 'sol']) $('q-' + k).setAttribute('aria-checked', set[k]); }
+for (const k of ['objs', 'sol']) $('q-' + k).onclick = () => { set[k] = !set[k]; if (!set.objs) unfollow(); save(); sync(); readout(); dirty = 3; };
+const showObjs = () => { if (!set.objs) { set.objs = true; save(); sync(); } };
 const d2s = r => Math.log((r - 1) / (RMIN - 1)) / Math.log((RMAX - 1) / (RMIN - 1)), s2d = s => 1 + (RMIN - 1) * Math.pow((RMAX - 1) / (RMIN - 1), s);
 function syncDist() { const e = $('s-dist'); e.value = d2s(cam.tr); fill(e); e.previousElementSibling.textContent = cam.tr.toFixed(cam.tr < 10 ? 2 : 1) + ' radii'; }
 // The four holes. Each keeps its own orbiters while the page is open.
@@ -338,7 +343,7 @@ function pick(i, now) {
   const swap = () => { shown = set.mass; objs = kept[shown]; if (!objs) seedScene(); cam.follow = cam.fly = null; cam.yaw = cam.pitch = 0; cam.r = cam.tr = homeR(); kind = Math.max(0, hole().things.findIndex(t => !t.at)); chips(); list(); form(); save(); sync(); readout(); frameView(); document.body.classList.remove('swap'); };
   clearTimeout(swapT); if (now || calm) swap(); else { document.body.classList.add('swap'); swapT = setTimeout(swap, 240); }
 }
-for (const k in DEF) { const e = $('s-' + k); if (e) e.addEventListener('input', () => { if (k === 'disk') return disk(e.checked); set[k] = e.type === 'checkbox' ? e.checked : k === 'q' ? e.value : +e.value; if (k === 'q') { scale = set.q === 'low' ? .8 : 1; slow = fast = hold = 0; } if (e.type === 'range') { fill(e); e.previousElementSibling.textContent = TXT[k](set[k]); } save(); readout(); dirty = 3; }); }
+for (const k in DEF) { const e = $('s-' + k); if (e) e.addEventListener('input', () => { if (k === 'disk') return disk(e.checked); set[k] = e.type === 'checkbox' ? e.checked : k === 'q' ? e.value : +e.value; if (k === 'q') { scale = set.q === 'low' ? .8 : 1; slow = fast = hold = 0; } if (e.type === 'range') { fill(e); e.previousElementSibling.textContent = TXT[k](set[k]); } save(); markQuick(); readout(); dirty = 3; }); }
 $('s-dist').addEventListener('input', e => { sliding = true; unfollow(); cam.fly = null; cam.tr = s2d(+e.target.value); syncDist(); }); for (const t of ['change', 'blur', 'pointerup']) $('s-dist').addEventListener(t, () => sliding = false);
 let swapT; const markHole = () => { [...$('holes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === set.mass)); $('holed').textContent = `This hole weighs as much as ${hole().s} and is ${hole().w}. ${hole().d}`; };
 const VIEWS = [['Overview', () => flyTo(look(.15, .2), homeR(), 55)], ['Nebula behind', () => { const g = nebDir.map(v => -v); flyTo({ x: g, up: norm(add([0, 1, 0], g, -g[1])) }, 30, 55); }], ['Milky Way core behind', () => { const g = [sky[0], sky[3], sky[6]].map(v => -v); const up = norm(add([0, 1, 0], g, -g[1])); flyTo({ x: g, up }, 16, 55); }],
@@ -352,17 +357,18 @@ function list() { const L = $('list'); L.textContent = ''; for (const o of objs)
     a.onclick = () => follow(o); b.onclick = () => { if (cam.follow === o.id) unfollow(); objs = objs.filter(q => q !== o); list(); form(); dirty = 3; }; li.append(i, s, a, b); L.append(li); }
   if (!objs.length) { const li = document.createElement('li'); li.textContent = 'Nothing is in orbit yet. Launch something below.'; L.append(li); } $('add').disabled = objs.length >= MAXO; $('rand').disabled = objs.length >= MAXO; $('add').textContent = objs.length >= MAXO ? 'Ten objects is the limit' : 'Launch'; }
 function follow(o) { if (cam.follow === o.id) { unfollow(); return; }
-  cam.follow = o.id; cam.fly = null; cam.yaw = cam.pitch = cam.vx = cam.vy = 0; cam.fa = .35; cam.fe = o.k > 10 ? .5 : .2; cam.fd = cam.tfd = o.k === 1 ? 4.2 : o.k > 10 ? 4.6 : 6; set.fov = 55; sync(); list(); dirty = 3; }
+  showObjs(); cam.follow = o.id; cam.fly = null; cam.yaw = cam.pitch = cam.vx = cam.vy = 0; cam.fa = .35; cam.fe = o.k > 10 ? .5 : .2; cam.fd = cam.tfd = o.k === 1 ? 4.2 : o.k > 10 ? 4.6 : 6; set.fov = 55; sync(); list(); dirty = 3; }
 let kind = Math.max(0, hole().things.findIndex(t => !t.at));
 function chips() { $('kinds').textContent = ''; hole().things.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t.n; b.onclick = () => { kind = i; form(); }; $('kinds').append(b); }); }
 function form() { const t = hole().things[kind]; [...$('kinds').children].forEach((b, i) => b.setAttribute('aria-pressed', i === kind)); $('o-r').min = nearest(t.km / rs()).toFixed(1); const r = +$('o-r').value, v = Phys.vCirc(r); for (const k of 'ri') fill($('o-' + k));
   $('v-r').textContent = `${r.toFixed(1)} radii, ${dist(r * rs())}`; $('v-i').textContent = $('o-i').value + '°';
   $('fate').textContent = `${wide(t.km)} wide. Circles at ${(v * 100).toFixed(0)}% of light speed, one lap every ${fmtT(2 * Math.PI * Math.sqrt(2 * r ** 3))}.`; }
 for (const k of 'ri') $('o-' + k).addEventListener('input', form);
-$('add').onclick = () => { const o = launch(hole().things[kind], +$('o-r').value, $('o-i').value * Math.PI / 180, Math.random() * 6.28, Math.atan2(cam.x[0], cam.x[2]) + .7); if (!playing) play(true); toast(o.name + ' launched.'); list(); };
+$('add').onclick = () => { showObjs(); const o = launch(hole().things[kind], +$('o-r').value, $('o-i').value * Math.PI / 180, Math.random() * 6.28, Math.atan2(cam.x[0], cam.x[2]) + .7); if (!playing) play(true); toast(o.name + ' launched.'); list(); };
 
 // A surprise, drawn from what is the right size for this hole
 function randomOrbiter() {
+  showObjs();
   const U = (a, b) => a + Math.random() * (b - a), W = hole().wild; let w = U(0, W.reduce((a, q) => a + q.w, 0)), t = W[0]; for (t of W) if ((w -= t.w) < 0) break;
   const km = Math.exp(U(Math.log(t.km[0]), Math.log(t.km[1]))), size = km / rs(), look = { km, seed: U(0, 40), T: t.T && U(...t.T), c: t.c || [.8, .72, .62] };
   if (!t.c && t.k !== 7 && t.k !== 8 && Math.random() < .7 || t.k === 6 || t.k === 0 && Math.random() < .4) { const hue = U(.02, 1); if (t.k !== 6) look.hue = hue; look.c = [0, .33, .67].map(q => .4 + .6 * (.5 + .5 * Math.cos(2 * Math.PI * (hue + q)))); }
