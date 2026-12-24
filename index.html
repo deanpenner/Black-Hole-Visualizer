@@ -3,6 +3,11 @@
 <title>Black hole visualizer</title>
 <meta name="claude:search" content="An interactive 3D black hole simulator that bends a real star map and thousands of galaxies around the horizon. Drag to orbit, pinch or scroll to zoom, pick one of four black holes, each with true-size company from asteroids to whole planetary systems, lay the solar system over it for scale, and switch on an accretion disk. Full-screen, dark, photographic look. Also known as a gravitational lensing or Schwarzschild black hole viewer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// Phones get a "try a computer" screen instead of the simulator. Tablets and computers go straight in.
+const PHONE = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent);
+if (PHONE) document.documentElement.classList.add('phone');
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;650&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200&display=swap">
 <style>
@@ -84,6 +89,13 @@ select{min-height:44px;background:#232327;border:1px solid var(--line);border-ra
 #load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#000;text-align:center;padding:24px}
 #load b{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 26px 3px #ffffff59}
 #load p{margin:0;color:var(--dim);max-width:34ch}
+#phone{display:none;position:fixed;inset:0;place-content:center;justify-items:center;gap:14px;background:#000;text-align:center;padding:24px}
+#phone b{width:120px;height:120px;margin-bottom:14px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 26px 3px #ffffff59}
+#phone h1{margin:0;font-size:22px;font-weight:650;line-height:1.25;max-width:20ch}
+#phone p{margin:0;color:var(--dim);max-width:32ch}
+.phone #phone{display:grid}
+.phone body>:not(#phone,.dp-mark){display:none}
+.phone .dp-mark{z-index:1}
 #show{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:48px;height:48px;display:grid;place-items:center;opacity:.55}
 body:not(.bare) #show{display:none}
 .bare .dp-mark,.bare #dock,.bare #holes,.bare #read,.bare .sheet{display:none}
@@ -158,9 +170,10 @@ body:not(.bare) #show{display:none}
 <button data-sheet="hole" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg>Hole</button>
 <button data-sheet="about" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/></svg>About</button></div></nav>
 <button id="show" aria-label="Show controls"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+<main id="phone"><b></b><h1>Sorry, this doesn’t work on phones</h1><p>Try opening it on a computer instead.</p></main>
 <div id="load"><b></b><p id="lmsg" role="status">Loading the star map…</p></div>
-<script src="shaders.js"></script>
-<script src="physics.js"></script>
-<script src="sky-data.js"></script>
-<script src="app.js"></script>
+<script>
+// Phones skip these, so they never download the star map. async = false keeps them running in order.
+if (!PHONE) for (const src of ['shaders.js', 'physics.js', 'sky-data.js', 'app.js']) document.body.append(Object.assign(document.createElement('script'), { src, async: false }));
+</script>
 </body></html>
