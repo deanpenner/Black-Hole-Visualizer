@@ -117,11 +117,11 @@ void main(){vec2 p=q*1.05;vec3 s=vec3(p*1.7,4.3);
  float r=length(g*vec2(1.,1.18)),a=atan(g.y,g.x);
  float n=fbm(vec3(g*3.2,1.7),8),f=ridge(vec3(g*4.2+w,8.1),7),fine=ridge(vec3(g*11.+w*3.,2.2),6);
  float rim=exp(-pow((r-.47-.10*sin(a*3.+1.))/.15,2.)),core=exp(-r*r*7.),haze=exp(-r*r*3.4);
- vec3 c=vec3(.06,.62,.66)*core*(.35+1.7*n*n)*1.15;
- c+=vec3(.95,.13,.42)*rim*(.12+2.3*n*f)*.95;
- c+=vec3(.30,.20,.95)*haze*(.2+1.3*fbm(vec3(g*2.2,12.),5))*.42;
- c+=vec3(.75,.85,1.)*pow(fine,5.)*(core+.5*rim)*.9;
- c+=vec3(.20,.55,1.)*exp(-pow(length(p-vec2(-.34,.30))/.2,2.))*(.2+n)*.55;
+ vec3 c=vec3(.46,.44,.43)*core*(.35+1.7*n*n)*.95;
+ c+=vec3(.62,.36,.20)*rim*(.12+2.3*n*f)*.8;
+ c+=vec3(.34,.36,.42)*haze*(.2+1.3*fbm(vec3(g*2.2,12.),5))*.42;
+ c+=vec3(.90,.84,.76)*pow(fine,5.)*(core+.5*rim)*.7;
+ c+=vec3(.50,.38,.28)*exp(-pow(length(p-vec2(-.34,.30))/.2,2.))*(.2+n)*.5;
  float dust=smoothstep(.50,.72,fbm(vec3(p*3.6+w*1.6,21.),7))*smoothstep(.75,.2,r);
  c*=exp(-dust*vec3(2.2,2.5,2.));
  for(int i=0;i<9;i++){vec3 h=h3(ivec3(i,5,2));float d=length(p-(h.xy-.5)*.42);c+=vec3(.75,.88,1.)*(exp(-d*d*(26000.-16000.*h.z))*2.+.0005/(d+.012)*h.z*exp(-d*9.));}
@@ -178,7 +178,7 @@ vec3 galaxies(vec3 n,vec3 dx,vec3 dy,float N,float smax,float occ,float bright,i
 
 vec3 nebula(vec3 n,vec3 dx,vec3 dy){vec3 a=n*uNebM;if(a.z<.3)return vec3(0);
  const float s=.17;vec2 p=a.xy/a.z/s;if(dot(p,p)>1.)return vec3(0);vec3 x=dx*uNebM/(a.z*s),y=dy*uNebM/(a.z*s);
- vec3 c=textureGrad(uNeb,p*.5+.5,x.xy*.5,y.xy*.5).rgb;return c*c*.62;}
+ vec3 c=textureGrad(uNeb,p*.5+.5,x.xy*.5,y.xy*.5).rgb;return c*c*.21;}
 vec3 sky(vec3 n,vec3 dx,vec3 dy){vec3 neb=uAmt.w>0.?nebula(n,dx,dy)*uAmt.w:vec3(0);n=uSky*n;dx=uSky*dx;dy=uSky*dy;
  vec3 m=textureGrad(uMilky,n,dx,dy).rgb;m*=m*2.;float ml=dot(m,vec3(.33));m=pow(mix(vec3(ml),m,.62),vec3(1.35))*vec3(.074,.082,.108);
  vec3 c=vec3(0);

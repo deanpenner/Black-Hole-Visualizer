@@ -75,6 +75,11 @@ const Phys = (() => {
     let lo = 0, hi = N - 1.001; for (let k = 0; k < 26; k++) { const m = (lo + hi) / 2; u(m) > want ? lo = m : hi = m; }
     return ang((lo + hi) / 2);
   }
-  return { find, N, M, INV, lut, esc, inv, shadow, trace, vCirc };
+  // The same table read the other way: for a viewing angle al, 1/r after sweeping ph, and the total sweep before the light leaves
+  const texel = (al, ac) => al >= ac ? 256 + 767 * Math.log1p((al - ac) / (Math.PI - ac) * E) / K : 255 - 255 * Math.log1p((1 - al / ac) * E) / K;
+  const mix = (al, ac, row) => { const t = Math.min(N - 1.001, Math.max(0, texel(al, ac))), i = Math.floor(t); return row[i] * (1 - t + i) + row[i + 1] * (t - i); };
+  function at(rc, ac, al, ph) { const y = Math.min(M - 1.001, ph / H), j = Math.floor(y), g = q => mix(al, ac, lut.subarray(q * N, q * N + N)); return (Math.sin(al + ph) / rc + g(j) * (1 - y + j) + g(j + 1) * (y - j)) / Math.max(1e-6, Math.sin(al)); }
+  const sweep = (al, ac) => mix(al, ac, esc) + Math.PI - al;
+  return { find, at, sweep, N, M, INV, lut, esc, inv, shadow, trace, vCirc };
 })();
 if (typeof module !== 'undefined') module.exports = Phys;

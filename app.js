@@ -75,32 +75,93 @@ const lutT = dataTex(Phys.N, Phys.M, gl.R32F), escT = dataTex(Phys.N, 1, gl.R32F
 // wild: ranges for random orbiters. w: weight, km: [smallest, largest] real radius
 const SUN = 695700, AU = 1.495979e8;
 const HOLES = [
-  { n: 'Stellar', s: '10 Suns', m: 10, home: 34, T: 11, w: '59 km across', d: 'It is about as wide as a city, so its company is comets, asteroids and small moons.',
+  { n: 'Gaia BH27', s: '8.9 Suns', m: 8.9, home: 34, T: 11, w: '53 km across', what: 'The nearest known black hole, about 420 light years away in the constellation Hercules, reported in December 2026. Its partner, a dead star called a white dwarf, goes round it once every 16 years.', d: 'It is about as wide as a city, so its company is comets, asteroids and small moons.',
     things: [
       { n: 'Halley’s Comet', k: 8, km: 5.5, c: [.6, .82, 1] }, { n: 'Deimos', k: 7, km: 6.2, c: [.80, .68, .56] }, { n: 'Asteroid Eros', k: 7, km: 8.4, c: [.88, .64, .44] },
       { n: 'Phobos', k: 7, km: 11.1, c: [.78, .62, .52] }, { n: 'Neutron star', k: 4, km: 12, T: 30, c: [.65, .78, 1], at: [7, .2, .4, 4.7] },
       { n: 'Asteroid Ida', k: 7, km: 15.7, c: [.80, .74, .62], at: [14, .06, 1.8, 5.6] }, { n: 'Saturn’s moon Phoebe', k: 7, km: 106.5, c: [.62, .60, .60] }],
     wild: [{ n: 'Asteroid', k: 7, w: 42, km: [3, 45] }, { n: 'Comet', k: 8, w: 24, km: [2, 20] }, { n: 'Small moon', k: 7, w: 18, km: [50, 130] }, { n: 'Neutron star', k: 4, w: 16, km: [11, 13], T: [18, 40], c: [.65, .78, 1] }] },
-  { n: 'Intermediate', s: '10,000 Suns', m: 1e4, home: 36, T: 7.5, w: '59,000 km across', d: 'It is more than four Earths wide, so its company is planets.',
+  { n: 'Omega Centauri', short: 'Omega Cen', s: '45,000 Suns', m: 4.5e4, home: 30, T: 7.5, w: '266,000 km across', what: 'A likely black hole at the heart of Omega Centauri, the biggest star cluster in our galaxy, about 17,700 light years away. Fast-moving stars point to it, but it is not confirmed yet. Holes of this middle size are rare finds.', d: 'It is about 21 Earths wide, so its company is planets and the smallest stars.',
     things: [
-      { n: 'Moon', k: 2, km: 1737, c: [.75, .74, .72] }, { n: 'Mars', k: 9, km: 3390, c: [1, .55, .36] }, { n: 'White dwarf Sirius B', k: 4, km: 5840, T: 25, c: [.72, .84, 1] },
-      { n: 'Earth', k: 0, km: 6371, c: [.35, .62, 1], at: [6.5, .15, .4, 4.6] }, { n: 'Neptune', k: 6, km: 24622, c: [.28, .48, 1], at: [14, .1, 1.8, 5.6] }, { n: 'Uranus', k: 6, km: 25362, c: [.55, .88, .92] },
-      { n: 'Saturn', k: 1, km: 58232, c: [.95, .80, .55] }, { n: 'Jupiter', k: 10, km: 69911, c: [.92, .72, .52] }, { n: 'Red dwarf Proxima', k: 4, km: 107280, T: 3, c: [1, .5, .3] }],
-    wild: [{ n: 'Rocky world', k: 2, w: 14, km: [1500, 7000] }, { n: 'Ocean world', k: 0, w: 18, km: [4000, 12000] }, { n: 'Lava world', k: 3, w: 15, km: [3000, 12000] }, { n: 'Ice giant', k: 6, w: 15, km: [16000, 30000] },
-      { n: 'Ringed giant', k: 1, w: 15, km: [40000, 75000] }, { n: 'Gas giant', k: 10, w: 11, km: [45000, 90000] }, { n: 'White dwarf', k: 4, w: 6, km: [5000, 12000], T: [9, 25], c: [.8, .88, 1] }, { n: 'Red dwarf', k: 4, w: 6, km: [7e4, 1.3e5], T: [2.6, 3.4], c: [1, .5, .3] }] },
-  { n: 'Sagittarius A*', s: '4.3 million Suns', m: 4.3e6, home: 34, T: 5, w: '25 million km across', d: 'It sits at the centre of our galaxy and is 18 Suns wide, so its company is stars.',
+      { n: 'Mars', k: 9, km: 3390, c: [1, .55, .36] }, { n: 'White dwarf Sirius B', k: 4, km: 5840, T: 25, c: [.72, .84, 1] },
+      { n: 'Earth', k: 0, km: 6371, c: [.35, .62, 1] }, { n: 'Neptune', k: 6, km: 24622, c: [.28, .48, 1] }, { n: 'Uranus', k: 6, km: 25362, c: [.55, .88, .92] },
+      { n: 'Saturn', k: 1, km: 58232, c: [.95, .80, .55], at: [6.8, .15, .4, 4.6] }, { n: 'Jupiter', k: 10, km: 69911, c: [.92, .72, .52], at: [13, .1, 1.8, 5.6] }, { n: 'Red dwarf Proxima', k: 4, km: 107280, T: 3, c: [1, .5, .3] }, { n: 'Barnard’s Star', k: 4, km: 130100, T: 3.2, c: [1, .52, .32] }],
+    wild: [{ n: 'Rocky world', k: 2, w: 5, km: [4000, 9000] }, { n: 'Ocean world', k: 0, w: 9, km: [7000, 15000] }, { n: 'Lava world', k: 3, w: 9, km: [6000, 13000] }, { n: 'Ice giant', k: 6, w: 15, km: [16000, 30000] },
+      { n: 'Ringed giant', k: 1, w: 20, km: [40000, 75000] }, { n: 'Gas giant', k: 10, w: 18, km: [45000, 1e5] }, { n: 'White dwarf', k: 4, w: 6, km: [5000, 12000], T: [9, 25], c: [.8, .88, 1] }, { n: 'Red dwarf', k: 4, w: 22, km: [7e4, 2.2e5], T: [2.6, 3.4], c: [1, .5, .3] }] },
+  { n: 'Sagittarius A*', s: '4.3 million Suns', m: 4.3e6, home: 34, T: 5, w: '25 million km across', what: 'The black hole at the centre of our own galaxy, about 27,000 light years away. Astronomers have watched stars race around it.', d: 'It sits at the centre of our galaxy and is 18 Suns wide, so its company is stars.',
     things: [
       { n: 'Sun', k: 4, km: SUN, T: 5.8, c: [1, .95, .8], at: [6.5, .15, .4, 4.6] }, { n: 'Sirius', k: 4, km: 1.713 * SUN, T: 9.9, c: [.8, .88, 1] }, { n: 'Spica', k: 4, km: 7.47 * SUN, T: 25, c: [.62, .75, 1] },
       { n: 'Pollux', k: 4, km: 9.06 * SUN, T: 4.6, c: [1, .78, .52] }, { n: 'Arcturus', k: 4, km: 25.4 * SUN, T: 4.3, c: [1, .72, .45], at: [15, .06, 1.8, 5.6] }, { n: 'Aldebaran', k: 4, km: 45.1 * SUN, T: 3.9, c: [1, .62, .36] },
       { n: 'Rigel', k: 4, km: 74.1 * SUN, T: 12.1, c: [.7, .82, 1] }],
     wild: [{ n: 'Red dwarf', k: 4, w: 12, km: [2e5, 4e5], T: [2.7, 3.6], c: [1, .5, .3] }, { n: 'Yellow star', k: 4, w: 20, km: [6e5, 1.1e6], T: [5, 6.2], c: [1, .93, .75] }, { n: 'Blue star', k: 4, w: 24, km: [2e6, 9e6], T: [12, 28], c: [.62, .76, 1] },
       { n: 'Orange giant', k: 4, w: 28, km: [7e6, 3.6e7], T: [3.7, 4.7], c: [1, .68, .4] }, { n: 'Blue supergiant', k: 4, w: 16, km: [3e7, 5.5e7], T: [10, 22], c: [.68, .8, 1] }] },
-  { n: 'M87*', s: '6.5 billion Suns', m: 6.5e9, home: 22, T: 3.4, w: '257 AU across', d: 'It is four times as wide as Neptune’s orbit, so even the largest stars are specks beside it and whole planetary systems can go round it.',
+  { n: 'M87*', s: '6.5 billion Suns', m: 6.5e9, home: 22, T: 3.4, w: '257 AU across', what: 'The giant at the centre of the galaxy M87, about 55 million light years away. In 2019 it became the first black hole ever pictured.', d: 'It is four times as wide as Neptune’s orbit, so even the largest stars are specks beside it and whole planetary systems can go round it.',
     things: [
       { n: 'Betelgeuse', k: 4, km: 764 * SUN, T: 3.6, c: [1, .55, .32] }, { n: 'VY Canis Majoris', k: 4, km: 1420 * SUN, T: 3.4, c: [1, .45, .26] },
       { n: 'Whole solar system', k: 11, km: 30.07 * AU, c: [.62, .80, 1], at: [6.6, .1, .4, 4.5] }, { n: 'HL Tauri’s disk', k: 12, km: 100 * AU, c: [1, .66, .40], at: [11, .06, 1.8, 5.7] },
       { n: 'Fomalhaut’s dust ring', k: 13, km: 143 * AU, c: [.78, .86, 1] }],
     wild: [{ n: 'Red supergiant', k: 4, w: 30, km: [4e8, 1.05e9], T: [3.2, 3.9], c: [1, .5, .3] }, { n: 'Planetary system', k: 11, w: 22, km: [3e9, 9e9], c: [.62, .80, 1] }, { n: 'Planet-forming disk', k: 12, w: 26, km: [8e9, 2.4e10], c: [1, .66, .4] }, { n: 'Dust ring', k: 13, w: 22, km: [9e9, 2.6e10], c: [.78, .86, 1] }] }];
+// Short notes shown when someone points at a thing. Named things first, then the invented ones "Add a random orbiter" makes.
+const INFO = {
+  'Halley’s Comet': 'A lump of ice, dust and rock that swings past the Sun about every 76 years. It was last here in 1986.',
+  'Deimos': 'The smaller of the two moons of Mars. It goes round Mars about every 30 hours.',
+  'Asteroid Eros': 'A long, peanut-shaped asteroid that passes near Earth’s orbit. In 2001 it was the first asteroid a spacecraft landed on.',
+  'Phobos': 'The larger of the two moons of Mars. It flies so low that it circles Mars about three times a day.',
+  'Neutron star': 'The crushed core left when a giant star explodes. It packs more mass than the Sun into a ball the size of a city.',
+  'Asteroid Ida': 'A rock from the belt between Mars and Jupiter. It was the first asteroid found to have a moon of its own.',
+  'Saturn’s moon Phoebe': 'A dark outer moon of Saturn that orbits backwards. It was probably captured long ago.',
+  'Mars': 'The fourth planet from the Sun. Rusty dust makes it red, and its white caps are ice.',
+  'White dwarf Sirius B': 'The faint partner of Sirius: the leftover core of a dead star, with about the Sun’s mass in a ball smaller than Earth.',
+  'Earth': 'Our home planet. This hole is about 21 times as wide.',
+  'Neptune': 'The farthest planet from the Sun, an icy giant nearly four times as wide as Earth.',
+  'Uranus': 'An icy giant four times as wide as Earth. It goes round the Sun tipped on its side.',
+  'Saturn': 'A gas giant nine times as wide as Earth. Its rings are mostly chunks of water ice.',
+  'Jupiter': 'The largest planet in the solar system, eleven times as wide as Earth. Its red spot is a storm bigger than our planet.',
+  'Barnard’s Star': 'A small, cool red star six light years away. It drifts across our sky faster than any other star.',
+  'Red dwarf Proxima': 'The nearest star to the Sun, 4.2 light years away. It is small, cool and dim.',
+  'Sun': 'Our own star. More than a hundred Earths would fit side by side across it.',
+  'Sirius': 'The brightest star in the night sky, 8.6 light years away and about twice as heavy as the Sun.',
+  'Spica': 'The brightest star in Virgo. It is really two hot blue stars circling each other closely, and this is the larger one.',
+  'Pollux': 'The brightest star in Gemini, and the nearest giant star to the Sun, about 34 light years away.',
+  'Arcturus': 'An orange giant 37 light years away. It is an ageing star that has swollen to 25 times the Sun’s width.',
+  'Aldebaran': 'The orange giant that marks the eye of Taurus, the bull, about 65 light years away.',
+  'Rigel': 'The blue supergiant that marks Orion’s foot, more than 800 light years away.',
+  'Betelgeuse': 'The red supergiant on Orion’s shoulder. It is near the end of its life and will one day explode.',
+  'VY Canis Majoris': 'One of the largest stars known. In the Sun’s place, it would reach past the orbit of Jupiter.',
+  'Whole solar system': 'The Sun and all its planets, out to Neptune. The four rings are the orbits of Jupiter, Saturn, Uranus and Neptune.',
+  'HL Tauri’s disk': 'Dust and gas around a very young star about 450 light years away. New planets may be clearing the dark gaps.',
+  'Fomalhaut’s dust ring': 'A wide belt of icy dust around the star Fomalhaut, 25 light years away. It is like a larger version of our Kuiper belt.',
+  'Asteroid': 'An invented asteroid: a lump of rock left over from when planets formed.',
+  'Comet': 'An invented comet: a ball of ice and dust. As it warms, gas streams off and glows around it.',
+  'Small moon': 'An invented moon, too small for its gravity to pull it into a ball.',
+  'Rocky world': 'An invented planet of bare rock and craters, like Mercury or our Moon.',
+  'Ocean world': 'An invented planet with seas, land and clouds, a little like Earth.',
+  'Lava world': 'An invented planet so hot that its rock is partly molten.',
+  'Ice giant': 'An invented planet like Uranus or Neptune, with a deep, cold atmosphere.',
+  'Ringed giant': 'An invented gas giant with bright rings, like Saturn.',
+  'Gas giant': 'An invented planet made mostly of hydrogen and helium, like Jupiter.',
+  'White dwarf': 'An invented white dwarf: the hot core left when a star like the Sun dies. It is about as wide as Earth.',
+  'Red dwarf': 'An invented red dwarf. These small, cool stars are the most common kind.',
+  'Yellow star': 'An invented star much like the Sun.',
+  'Blue star': 'An invented star that is hotter, heavier and far brighter than the Sun, so it will burn out sooner.',
+  'Orange giant': 'An invented ageing star that has swollen and cooled as its fuel ran low.',
+  'Blue supergiant': 'An invented supergiant: a huge, very hot star that will not live long.',
+  'Red supergiant': 'An invented supergiant: a bloated, cool star near the end of its life, among the widest there are.',
+  'Planetary system': 'An invented star with planets. The rings are their orbits.',
+  'Planet-forming disk': 'An invented young star. New planets may be sweeping the dark gaps clear.',
+  'Dust ring': 'An invented star with a belt of dust, made as icy bodies crash together.' };
+// The solar system overlay, its size key, and the scene itself
+const SKYINFO = {
+  'Manhattan’s length': 'Manhattan is about 21.6 km (13.4 miles) from end to end. This circle is that wide.',
+  'New York to Boston': 'About 306 km (190 miles) in a straight line. This circle is that wide.',
+  'Dwarf planet Ceres': 'The largest thing in the asteroid belt, 940 km wide.',
+  'The Moon': 'Our Moon, 3,470 km wide.', 'Earth': 'Our home planet, 12,700 km wide.', 'Jupiter': 'The largest planet in the solar system, eleven times as wide as Earth.', 'The Sun': 'Our own star, 1.39 million km wide.',
+  'Moon’s orbit round Earth': 'How far the Moon is from Earth, as if Earth were at the centre of the hole.',
+  'Mercury': 'The smallest planet and the closest to the Sun.', 'Venus': 'The hottest planet, wrapped in thick clouds.', 'Mars': 'The red planet, about half as wide as Earth.', 'Saturn': 'The gas giant with the bright rings.', 'Uranus': 'An icy giant that goes round the Sun tipped on its side.', 'Neptune': 'The farthest planet from the Sun.',
+  'Kuiper belt’s edge': 'The outer edge of the main belt of icy worlds beyond Neptune, which includes Pluto.',
+  'Voyager 1’s distance, 173 AU': 'How far the most distant spacecraft has travelled from the Sun since its launch in 1977.',
+  disk: 'Gas spiralling towards the hole, heated until it glows. The arch over the top is the far side, seen because the hole bends its light. The brighter side is moving towards you.',
+  neb: 'A cloud of gas and dust, invented for this sky. The hole bends its light, so you can often see it twice.' };
 const hole = () => HOLES[set.mass], rs = () => 2.95325 * hole().m, homeR = () => hole().home * Math.min(1.5, Math.max(1, 2.5 - innerWidth / innerHeight)); // rs: horizon radius in km
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DEF = { fov: 55, speed: .4, lens: true, objs: true, paths: false, dop: true, drift: !calm, star: 1, milky: 1, gal: 1, neb: 1, void: 1, sol: false, names: true, fast: false, exp: 0, disk: false, dout: 12, dtemp: 5, dbri: 1, mass: 2, q: 'auto' };
@@ -221,7 +282,7 @@ function draw() {
   gl.useProgram(grow.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = GLOW - 1; i > 0; i--) { gl.uniform1f(grow.u.uK, SPREAD[i - 1]); pass(grow, rt['b' + i], rt['b' + (i - 1)]); } gl.disable(gl.BLEND);
   gl.useProgram(fin.p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); bind(0, gl.TEXTURE_2D, rt.a.t, fin.u.uT); bind(1, gl.TEXTURE_2D, rt.b0.t, fin.u.uB);
   gl.uniform1f(fin.u.uExp, 1.15 * 2 ** set.exp); tri();
-  overlay(Fw, R, U, tx, ty);
+  overlay(Fw, R, U, tx, ty); if (hover) showTip();
 }
 
 /* ---------- solar system overlay: real sizes and orbits, measured against the hole's real size ---------- */
@@ -235,11 +296,11 @@ const orbitLike = s => s[2] || s[1] > 1e9, SIZES = SOLAR.filter(s => !orbitLike(
 let days = Date.now() / 864e5 - 10957.5; // planets start about where they are today, counted from J2000
 const pace = () => 10 ** set.speed * 9.851e-6 * hole().m / 86400; // days that pass at this hole per second of watching
 const solarPace = () => set.fast ? 365.26 / 20 : pace();
-const ov = $('ov'), oc = ov.getContext('2d'); let drawn = false;
+const ov = $('ov'), oc = ov.getContext('2d'); let drawn = false, hits = [], view = null; // hits: what can be pointed at, in page pixels
 function overlay(Fw, R, U, tx, ty) {
-  const names = set.names && vis().length; if (!set.sol && !names && !drawn) return; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+  const names = set.names && vis().length; hits = []; view = { Fw, R, U, tx, ty }; if (!set.sol && !vis().length && !drawn) return; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
   if (ov.width !== Math.round(w * d) || ov.height !== Math.round(h * d)) { ov.width = Math.round(w * d); ov.height = Math.round(h * d); }
-  oc.setTransform(d, 0, 0, d, 0, 0); oc.clearRect(0, 0, w, h); drawn = set.sol || names; if (!drawn) return;
+  oc.setTransform(d, 0, 0, d, 0, 0); oc.clearRect(0, 0, w, h); drawn = set.sol || names; if (!drawn && !vis().length) return;
   const eye = cam.x.map(v => v * cam.r), taken = [], top = topY;
   const project = p => { const v = add(p, eye, -1), z = dot(v, Fw); return z < cam.r * .02 ? null : [(dot(v, R) / z / tx + shiftX + 1) * w / 2, (1 - dot(v, U) / z / ty - shiftY) * h / 2]; };
   oc.font = '500 13px "Hanken Grotesk", system-ui, sans-serif'; oc.lineWidth = 1.3; oc.lineJoin = 'round';
@@ -247,7 +308,7 @@ function overlay(Fw, R, U, tx, ty) {
   if (set.sol) { // size key, bottom left: how big familiar things would look at the hole's distance
     const px = w / 2 / tx / cam.r / rs(), cap = Math.min(w, h) * .105, on = SIZES.filter(S => S[1] * px > 1.2 && S[1] * px < cap); let y = h - botY, L = 0; const text = (t, x, y, ink) => { oc.lineWidth = 3; oc.strokeStyle = 'rgba(0,0,0,.85)'; oc.strokeText(t, x, y); oc.fillStyle = ink; oc.fillText(t, x, y); taken.push([x - 30, y, oc.measureText(t).width + 30]); };
     for (const S of on) L = Math.max(L, S[1] * px);
-    for (const [name, km] of on) { const q = km * px, x = 16 + L, half = Math.max(9, q + 3); y -= half; oc.beginPath(); oc.arc(x, y, q, 0, 7); oc.fillStyle = 'rgba(255,223,154,.28)'; oc.fill(); oc.lineWidth = 1.3; oc.strokeStyle = '#ffdf9a'; oc.stroke(); text(name, 16 + 2 * L + 9, y + 4, '#ffdf9a'); y -= half; }
+    for (const [name, km] of on) { const q = km * px, x = 16 + L, half = Math.max(9, q + 3); y -= half; oc.beginPath(); oc.arc(x, y, q, 0, 7); oc.fillStyle = 'rgba(255,223,154,.28)'; oc.fill(); oc.lineWidth = 1.3; oc.strokeStyle = '#ffdf9a'; oc.stroke(); hits.push({ id: 'z' + name, name, about: SKYINFO[name], x, y, r: q, w: 2 * L + 20 + oc.measureText(name).width }); text(name, 16 + 2 * L + 9, y + 4, '#ffdf9a'); y -= half; }
     if (on.length) text('True size, if it were beside the hole', 16, y - 6, '#ddd');
   }
   if (set.sol) for (const S of ORBITS) {
@@ -259,15 +320,17 @@ function overlay(Fw, R, U, tx, ty) {
     const ink = colour || '#b9f5dc'; oc.strokeStyle = ink; oc.globalAlpha = .75; oc.setLineDash(period ? [] : [6, 5]); oc.lineWidth = period ? 1 : 1.3; oc.beginPath(); let pen = false;
     for (const p of pts) { if (!p || Math.abs(p[0]) > 2e4 || Math.abs(p[1]) > 2e4) { pen = false; continue; } pen ? oc.lineTo(p[0], p[1]) : oc.moveTo(p[0], p[1]); pen = true; } oc.stroke(); oc.setLineDash([]); oc.globalAlpha = 1;
     const dot_ = period && at((lon / 360 + days / period) % 1 * 2 * Math.PI), on = dot_ && dot_[0] > 0 && dot_[0] < w && dot_[1] > 0 && dot_[1] < h;
+    hits.push({ id: 's' + name, name: on || !period || km < 1e6 ? name : name + '’s orbit', about: SKYINFO[name], stat: period ? `${dist(km)} out, one lap in ${period < 730 ? Math.round(period) + ' days' : Math.round(period / 365.26) + ' years'}` : `${dist(km)} out`, x: on ? dot_[0] : -99, y: on ? dot_[1] : -99, r: 4, line: pts });
     if (on) { oc.fillStyle = ink; oc.beginPath(); oc.arc(dot_[0], dot_[1], 4, 0, 7); oc.fill(); }
     labels.unshift([on || !period || km < 1e6 ? name : name + '’s orbit', ink, on ? [dot_] : pts]);
   }
-  if (names) for (const o of objs) { // where bent light really shows it
+  for (const o of vis()) { // where bent light really shows it
     const p = posOf(o), cs = dot(p, cam.x) / o.r, e = add(p, cam.x, -cs * o.r), el = Math.hypot(...e); if (el < 1e-6) continue;
     const al = Phys.find(cam.r, ac, o.r, Math.acos(Math.max(-1, Math.min(1, cs)))); if (al === null) continue;
     const v = add(cam.x.map(q => -q * Math.cos(al)), e, Math.sin(al) / el), z = dot(v, Fw); if (z < .05) continue;
     const X = (dot(v, R) / z / tx + shiftX + 1) * w / 2, Y = (1 - dot(v, U) / z / ty - shiftY) * h / 2, big = span(o) / Math.hypot(...add(p, cam.x, -cam.r)) / tx * w / 2;
-    const g = Math.max(3, big * .75), tw = oc.measureText(o.name).width; if (X < -big * .9 || X > w + big * .9 || Y < 0 || Y > h || big > w * .4) continue;
+    if (X > -big && X < w + big && Y > -big && Y < h + big) hits.push({ id: 'o' + o.id, name: o.name, about: INFO[o.n], stat: stat(o), x: X, y: Y, r: big, body: true });
+    if (!names) continue; const g = Math.max(3, big * .75), tw = oc.measureText(o.name).width; if (X < -big * .9 || X > w + big * .9 || Y < 0 || Y > h || big > w * .4) continue;
     const pts = [], add4 = (x, y) => pts.push([x, y], 0, 0, 0); add4(X + g, Y - g); add4(X - g - tw - 16, Y - g); add4(X + g, Y + g); add4(X - g - tw - 16, Y + g); add4(Math.min(w - tw - 17, X - tw / 2 - 8), Y - big - 12);
     labels.unshift([o.name, `rgb(${o.c.map(q => 130 + q * 125 | 0)})`, pts, 1]);
   }
@@ -326,19 +389,19 @@ function frameView() { dirty = 3; topY = $('read').getBoundingClientRect().botto
 document.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => show(b.dataset.sheet)); document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => show(open));
 function play(v) { playing = v; $('playp').setAttribute('d', v ? 'M9 5v14M15 5v14' : 'M8 5l11 7-11 7z'); $('b-play').lastElementChild.textContent = v ? 'Pause' : 'Play'; $('b-play').setAttribute('aria-label', v ? 'Pause time' : 'Resume time'); dirty = 3; }
 $('b-play').onclick = () => play(!playing);
-const disk = v => { set.disk = v; $('s-disk').checked = v; save(); dirty = 3; };
+const disk = v => { set.disk = v; $('s-disk').checked = v; save(); markQuick(); dirty = 3; };
 
 const fill = e => e.style.setProperty('--f', (e.value - e.min) / (e.max - e.min) * 100 + '%'); let sliding = false;
 const TXT = { fov: v => Math.round(v * 10) / 10 + '°', speed: v => fmtT(10 ** v) + ' each second', star: v => Math.round(v * 100) + '%', milky: v => Math.round(v * 100) + '%', gal: v => Math.round(v * 100) + '%', neb: v => Math.round(v * 100) + '%', void: v => Math.round(v * 100) + '%', exp: v => (v > 0 ? '+' : '') + (+v).toFixed(1), dout: v => v + ' radii', dtemp: v => (v * 1000).toLocaleString('en') + ' K', dbri: v => Math.round(v * 100) + '%' };
 function sync() { for (const k in DEF) { const e = $('s-' + k); if (!e) continue; if (e.type === 'checkbox') e.checked = set[k]; else { e.value = set[k]; if (e.type === 'range') { fill(e); e.previousElementSibling.textContent = TXT[k](set[k]); } } } syncDist(); markQuick(); }
-function markQuick() { for (const k of ['objs', 'sol']) $('q-' + k).setAttribute('aria-checked', set[k]); }
-for (const k of ['objs', 'sol']) $('q-' + k).onclick = () => { set[k] = !set[k]; if (!set.objs) unfollow(); save(); sync(); readout(); dirty = 3; };
+function markQuick() { for (const k of ['objs', 'sol', 'disk']) $('q-' + k).setAttribute('aria-checked', set[k]); }
+for (const k of ['objs', 'sol', 'disk']) $('q-' + k).onclick = () => { set[k] = !set[k]; if (!set.objs) unfollow(); save(); sync(); readout(); dirty = 3; };
 const showObjs = () => { if (!set.objs) { set.objs = true; save(); sync(); } };
 const d2s = r => Math.log((r - 1) / (RMIN - 1)) / Math.log((RMAX - 1) / (RMIN - 1)), s2d = s => 1 + (RMIN - 1) * Math.pow((RMAX - 1) / (RMIN - 1), s);
 function syncDist() { const e = $('s-dist'); e.value = d2s(cam.tr); fill(e); e.previousElementSibling.textContent = cam.tr.toFixed(cam.tr < 10 ? 2 : 1) + ' radii'; }
 // The four holes. Each keeps its own orbiters while the page is open.
 const kept = []; let shown = set.mass; // shown: the hole the current orbiters belong to
-HOLES.forEach((h, i) => { const b = document.createElement('button'), m = document.createElement('small'); b.textContent = h.n; m.textContent = h.s; b.append(m); b.onclick = () => pick(i); $('holes').append(b); });
+HOLES.forEach((h, i) => { const b = document.createElement('button'), m = document.createElement('small'); b.innerHTML = h.short ? '<span class="long"></span><span class="short"></span>' : '<span></span>'; b.firstChild.textContent = h.n; if (h.short) b.lastChild.textContent = h.short; m.textContent = h.s; b.append(m); b.onclick = () => pick(i); $('holes').append(b); });
 function pick(i, now) {
   if (i === set.mass) return; kept[shown] = objs; set.mass = i; set.dtemp = hole().T; markHole();
   const swap = () => { shown = set.mass; objs = kept[shown]; if (!objs) seedScene(); cam.follow = cam.fly = null; cam.yaw = cam.pitch = 0; cam.r = cam.tr = homeR(); kind = Math.max(0, hole().things.findIndex(t => !t.at)); chips(); list(); form(); save(); sync(); readout(); frameView(); document.body.classList.remove('swap'); };
@@ -346,7 +409,7 @@ function pick(i, now) {
 }
 for (const k in DEF) { const e = $('s-' + k); if (e) e.addEventListener('input', () => { if (k === 'disk') return disk(e.checked); set[k] = e.type === 'checkbox' ? e.checked : k === 'q' ? e.value : +e.value; if (k === 'q') { scale = set.q === 'low' ? .8 : 1; slow = fast = hold = 0; } if (e.type === 'range') { fill(e); e.previousElementSibling.textContent = TXT[k](set[k]); } save(); markQuick(); readout(); dirty = 3; }); }
 $('s-dist').addEventListener('input', e => { sliding = true; unfollow(); cam.fly = null; cam.tr = s2d(+e.target.value); syncDist(); }); for (const t of ['change', 'blur', 'pointerup']) $('s-dist').addEventListener(t, () => sliding = false);
-let swapT; const markHole = () => { [...$('holes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === set.mass)); $('holed').textContent = `This hole weighs as much as ${hole().s} and is ${hole().w}. ${hole().d}`; };
+let swapT; const markHole = () => { [...$('holes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === set.mass)); $('holed').textContent = `${hole().what} It weighs as much as ${hole().s} and is ${hole().w}. ${hole().d}`; };
 const VIEWS = [['Overview', () => flyTo(look(.15, .2), homeR(), 55)], ['Nebula behind', () => { const g = nebDir.map(v => -v); flyTo({ x: g, up: norm(add([0, 1, 0], g, -g[1])) }, 30, 55); }], ['Milky Way core behind', () => { const g = [sky[0], sky[3], sky[6]].map(v => -v); const up = norm(add([0, 1, 0], g, -g[1])); flyTo({ x: g, up }, 16, 55); }],
   ['Edge of the shadow', () => { flyTo({ x: cam.x, up: cam.up }, 6.5, 50); }], ['Light ring, 1.5 radii', () => flyTo({ x: cam.x, up: cam.up }, 1.5, 75)], ['Just above the horizon', () => flyTo({ x: cam.x, up: cam.up }, 1.06, 75)], ['Disk edge-on', () => { disk(true); flyTo(look(.4, .09), 26, 55); }]];
 VIEWS.forEach(([n, f]) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { f(); save(); sync(); }; $('views').append(b); });
@@ -354,7 +417,7 @@ $('reset').onclick = () => { Object.assign(set, DEF, { mass: set.mass, dtemp: ho
 $('full').onclick = async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch { toast('Full screen is not available here.'); } };
 
 function list() { const L = $('list'); L.textContent = ''; for (const o of objs) { const li = document.createElement('li'), i = document.createElement('i'), s = document.createElement('span'), sm = document.createElement('small'), a = document.createElement('button'), b = document.createElement('button');
-    li.dataset.id = o.id; i.style.background = `rgb(${o.c.map(v => v * 255 | 0)})`; s.textContent = o.name; sm.textContent = stat(o); s.append(sm); a.textContent = 'Follow'; a.setAttribute('aria-pressed', cam.follow === o.id); a.setAttribute('aria-label', 'Follow ' + o.name); b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + o.name);
+    li.dataset.id = o.id; li.title = INFO[o.n] || ''; i.style.background = `rgb(${o.c.map(v => v * 255 | 0)})`; s.textContent = o.name; sm.textContent = stat(o); s.append(sm); a.textContent = 'Follow'; a.setAttribute('aria-pressed', cam.follow === o.id); a.setAttribute('aria-label', 'Follow ' + o.name); b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + o.name);
     a.onclick = () => follow(o); b.onclick = () => { if (cam.follow === o.id) unfollow(); objs = objs.filter(q => q !== o); list(); form(); dirty = 3; }; li.append(i, s, a, b); L.append(li); }
   if (!objs.length) { const li = document.createElement('li'); li.textContent = 'Nothing is in orbit yet. Launch something below.'; L.append(li); } $('add').disabled = objs.length >= MAXO; $('rand').disabled = objs.length >= MAXO; $('add').textContent = objs.length >= MAXO ? 'Ten objects is the limit' : 'Launch'; }
 function follow(o) { if (cam.follow === o.id) { unfollow(); return; }
@@ -363,7 +426,7 @@ let kind = Math.max(0, hole().things.findIndex(t => !t.at));
 function chips() { $('kinds').textContent = ''; hole().things.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t.n; b.onclick = () => { kind = i; form(); }; $('kinds').append(b); }); }
 function form() { const t = hole().things[kind]; [...$('kinds').children].forEach((b, i) => b.setAttribute('aria-pressed', i === kind)); $('o-r').min = nearest(t.km / rs()).toFixed(1); const r = +$('o-r').value, v = Phys.vCirc(r); for (const k of 'ri') fill($('o-' + k));
   $('v-r').textContent = `${r.toFixed(1)} radii, ${dist(r * rs())}`; $('v-i').textContent = $('o-i').value + '°';
-  $('fate').textContent = `${wide(t.km)} wide. Circles at ${(v * 100).toFixed(0)}% of light speed, one lap every ${fmtT(2 * Math.PI * Math.sqrt(2 * r ** 3))}.`; }
+  $('fate').textContent = `${INFO[t.n]} It is ${wide(t.km)} wide. Circles at ${(v * 100).toFixed(0)}% of light speed, one lap every ${fmtT(2 * Math.PI * Math.sqrt(2 * r ** 3))}.`; }
 for (const k of 'ri') $('o-' + k).addEventListener('input', form);
 $('add').onclick = () => { showObjs(); const o = launch(hole().things[kind], +$('o-r').value, $('o-i').value * Math.PI / 180, Math.random() * 6.28, Math.atan2(cam.x[0], cam.x[2]) + .7); if (!playing) play(true); toast(o.name + ' launched.'); list(); };
 
@@ -396,16 +459,47 @@ const up = e => { if (!ptr.delete(e.pointerId)) return; pinch = 0; if (performan
   if (e.type === 'pointerup' && moved < 8 && !ptr.size) { const n = performance.now(); if (document.body.classList.contains('bare')) return; if (n - tap < 350) { flyKeep(); tap = 0; } else tap = n; } };
 const flyKeep = () => { cam.fly = { t: 0, x0: cam.x, x1: cam.x, u0: cam.up, u1: cam.up, y: cam.yaw, p: cam.pitch }; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+
+/* ---------- what is this? a short note on whatever the pointer rests on ---------- */
+let hover = null, tipId = null, tipT = 0; const tip = $('tip');
+const holeName = h => h.short ? h.n + '’s black hole' : h.n;
+function under(x, y) { // nearest thing at a page position: objects, solar system, size key, disk, hole, nebula
+  if (!view) return null; const w = cv.clientWidth, h = cv.clientHeight, near = (q, pad) => Math.hypot(q.x - x, q.y - y) / Math.max(q.r, pad);
+  const pickBest = (L, f) => { let b = null, bv = 1; for (const q of L) { const v = f(q); if (v <= bv) { bv = v; b = q; } } return b; };
+  let hit = pickBest(hits, q => q.w ? (x > 8 && x < 16 + q.w && Math.abs(y - q.y) < Math.max(9, q.r) ? .5 : 9) : near(q, 15)); if (hit) return hit;
+  hit = pickBest(hits, q => { if (!q.line) return 9; let m = 1e9, a = null; for (const p of q.line) { if (a && p) { const dx = p[0] - a[0], dy = p[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); m = Math.min(m, Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y)); } a = p; } return m / 6; }); if (hit) return hit;
+  // follow the bent light from here
+  const d = norm(add(add(view.Fw, view.R, (2 * x / w - 1 - shiftX) * view.tx), view.U, (1 - shiftY - 2 * y / h) * view.ty)), al = Math.acos(Math.max(-1, Math.min(1, -dot(d, cam.x)))), e = norm(add(d, cam.x, Math.cos(al))), end = al < ac ? 13 : Phys.sweep(al, ac);
+  if (set.disk) { let p0 = Math.atan2(-cam.x[1], e[1]); p0 = ((p0 % Math.PI) + Math.PI) % Math.PI; for (let k = 0; k < 4; k++) { const ph = p0 + k * Math.PI; if (ph > Math.min(end, 12.6)) break; const u = Phys.at(cam.r, ac, al, ph); if (u >= 1) break; if (u > 0 && 1 / u >= 3 && 1 / u <= set.dout)
+    return { id: 'disk', slow: true, name: 'Accretion disk', about: SKYINFO.disk, stat: `Starts 3 radii out, ends ${set.dout} radii out` }; } }
+  if (al < ac) return { id: 'hole' + set.mass, slow: true, name: holeName(hole()), about: hole().what + ' The dark circle is its shadow, where no light comes back.', stat: hole().s + ', ' + hole().w };
+  const n = add(cam.x.map(v => v * Math.cos(end)), e, Math.sin(end)), z = dot(n, nebM.slice(6)); if (set.neb > .05 && z > .3 && Math.hypot(dot(n, nebM.slice(0, 3)), dot(n, nebM.slice(3, 6))) / z < .17 * .62) return { id: 'neb', slow: true, name: 'Nebula', about: SKYINFO.neb };
+  return null;
+}
+const setTip = q => { for (const [i, t] of [['tipn', q.name], ['tipa', q.about], ['tips', q.stat || '']]) if ($(i).textContent !== t) $(i).textContent = t; $('tips').hidden = !q.stat; };
+[...$('holes').children].forEach((b, i) => { // the four holes explain themselves too, on hover or keyboard focus
+  const h = HOLES[i], on = () => { hideTip(); hover = null; tipId = 'pick' + i; setTip({ name: holeName(h), about: h.what, stat: h.s + ', ' + h.w }); const r = b.getBoundingClientRect(); tip.style.transform = `translate(${Math.round(Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, r.left + r.width / 2 - tip.offsetWidth / 2)))}px,${Math.round(r.bottom + 10)}px)`; tipT = setTimeout(() => tip.classList.add('on'), 160); };
+  b.setAttribute('aria-describedby', 'tip'); b.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') on(); }); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) on(); }); for (const t of ['pointerleave', 'blur']) b.addEventListener(t, hideTip); });
+function hideTip() { clearTimeout(tipT); tipId = null; tip.classList.remove('on'); cv.style.cursor = ''; }
+function showTip() {
+  const q = hover && !ptr.size && !document.body.classList.contains('bare') ? under(hover.x, hover.y) : null; if (!q || !q.about) { if (tipId) hideTip(); return; }
+  if (q.id !== tipId) { const was = tip.classList.contains('on'); hideTip(); tipId = q.id; setTip(q); tipT = setTimeout(() => tip.classList.add('on'), hover.tap ? 0 : q.slow ? 600 : was ? 60 : 160); cv.style.cursor = 'help'; }
+  setTip(q); const W = tip.offsetWidth, H = tip.offsetHeight, x = hover.x + 18 + W > innerWidth - 8 ? hover.x - 18 - W : hover.x + 18, y = hover.y + 20 + H > innerHeight - 8 ? hover.y - 14 - H : hover.y + 20;
+  tip.style.transform = `translate(${Math.round(Math.max(8, Math.min(innerWidth - W - 8, x)))}px,${Math.round(Math.max(8, y))}px)`;
+}
+cv.addEventListener('pointermove', e => { if (e.pointerType === 'touch') { if (moved >= 8) { hover = null; hideTip(); } return; } hover = { x: e.clientX, y: e.clientY }; showTip(); });
+cv.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { hover = null; hideTip(); } });
+cv.addEventListener('pointerup', e => { if (e.pointerType === 'touch') { hover = moved < 8 ? { x: e.clientX, y: e.clientY, tap: true } : null; hideTip(); } showTip(); });
 cv.addEventListener('wheel', e => { e.preventDefault(); const d = e.deltaY * (e.deltaMode ? 30 : 1); if (e.shiftKey || e.altKey) { set.fov = Math.min(90, Math.max(40, set.fov * Math.exp((d || e.deltaX) * .001))); sync(); } else zoom(Math.exp(d * .0012)); }, { passive: false });
 addEventListener('keydown', e => { if (/INPUT|SELECT|BUTTON/.test(e.target.tagName) && e.key !== 'Escape') return; const s = 1.2 * cam.fov / 50, k = e.key;
-  if (k === 'ArrowLeft') cam.vx = s; else if (k === 'ArrowRight') cam.vx = -s; else if (k === 'ArrowUp') cam.vy = s; else if (k === 'ArrowDown') cam.vy = -s; else if (k === '+' || k === '=') zoom(.85); else if (k === '-') zoom(1.18); else if (k === ' ') play(!playing); else if (k === 'h') bare(!document.body.classList.contains('bare')); else if (k === 'Escape') { if (open) show(open); } else return; e.preventDefault(); });
+  if (k === 'ArrowLeft') cam.vx = s; else if (k === 'ArrowRight') cam.vx = -s; else if (k === 'ArrowUp') cam.vy = s; else if (k === 'ArrowDown') cam.vy = -s; else if (k === '+' || k === '=') zoom(.85); else if (k === '-') zoom(1.18); else if (k === ' ') play(!playing); else if (k === 'h') bare(!document.body.classList.contains('bare')); else if (k === 'Escape') { hideTip(); if (open) show(open); } else return; e.preventDefault(); });
 const bare = v => { document.body.classList.toggle('bare', v); frameView(); }; $('show').onclick = () => bare(false);
 { const b = document.createElement('button'); b.textContent = 'Hide controls'; b.onclick = () => bare(true); $('reset').before(b); }
 addEventListener('resize', () => { dirty = 3; frameView(); }); document.addEventListener('visibilitychange', () => { dirty = 3; });
 
 sync(); markHole(); chips(); list(); form(); frameView(); resize(); draw(); readout();
 $('load').style.display = 'none';
-window.__bh = { pick, unfollow, zoom, where(o) { const v = ride(), t = norm(add(posOf(o), cam.x, -cam.r)), n = Math.tan(cam.fov * Math.PI / 360), z = dot(t, v.F); return z > 0 ? [dot(t, v.R) / z / n, dot(t, v.U) / z / n] : null; }, set, cam, look, draw, tick, advance, resize, sync, disk, follow, launch, orbit, get objs() { return objs; }, stop() { stopped = true; }, clear() { objs = []; list(); }, dirty() { dirty = 3; }, setScale(s) { scale = s; }, VIEWS };
+window.__bh = { under, get hits() { return hits; }, INFO, SKYINFO, HOLES, pick, unfollow, zoom, where(o) { const v = ride(), t = norm(add(posOf(o), cam.x, -cam.r)), n = Math.tan(cam.fov * Math.PI / 360), z = dot(t, v.F); return z > 0 ? [dot(t, v.R) / z / n, dot(t, v.U) / z / n] : null; }, set, cam, look, draw, tick, advance, resize, sync, disk, follow, launch, orbit, get objs() { return objs; }, stop() { stopped = true; }, clear() { objs = []; list(); }, dirty() { dirty = 3; }, setScale(s) { scale = s; }, VIEWS };
 requestAnimationFrame(t => { last = t; loop(t); });
 }
 }
